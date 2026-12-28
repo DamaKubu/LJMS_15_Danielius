@@ -1,0 +1,2172 @@
+{
+ "models": 14,
+ "cells": 154,
+ "main": {
+  "testable": 135,
+  "replicates": 108,
+  "not_needed": 3,
+  "fails": 24,
+  "mean raw": 16.5,
+  "mean svd": 55.1,
+  "mean random": 19.7,
+  "mean meandiff": 54.9,
+  "mean biggest": 54.0,
+  "mean raw:other": 67.8,
+  "mean svd:other": 78.5,
+  "mean meandiff:other": 76.9,
+  "mean random:other": 69.8,
+  "mean raw:new": 14.7,
+  "mean svd:new": 53.6,
+  "mean random:new": 17.8
+ },
+ "per_language": {
+  "Spanish": {
+   "replicates": 14,
+   "not needed": 0,
+   "fails": 0,
+   "untestable": 0
+  },
+  "French": {
+   "replicates": 14,
+   "not needed": 0,
+   "fails": 0,
+   "untestable": 0
+  },
+  "German": {
+   "replicates": 14,
+   "not needed": 0,
+   "fails": 0,
+   "untestable": 0
+  },
+  "Polish": {
+   "replicates": 13,
+   "not needed": 0,
+   "fails": 1,
+   "untestable": 0
+  },
+  "Russian": {
+   "replicates": 13,
+   "not needed": 0,
+   "fails": 1,
+   "untestable": 0
+  },
+  "Latvian": {
+   "replicates": 0,
+   "not needed": 0,
+   "fails": 4,
+   "untestable": 10
+  },
+  "Lithuanian": {
+   "replicates": 0,
+   "not needed": 0,
+   "fails": 6,
+   "untestable": 8
+  },
+  "Finnish": {
+   "replicates": 2,
+   "not needed": 0,
+   "fails": 11,
+   "untestable": 1
+  },
+  "Chinese": {
+   "replicates": 11,
+   "not needed": 3,
+   "fails": 0,
+   "untestable": 0
+  },
+  "Japanese": {
+   "replicates": 14,
+   "not needed": 0,
+   "fails": 0,
+   "untestable": 0
+  },
+  "Arabic": {
+   "replicates": 13,
+   "not needed": 0,
+   "fails": 1,
+   "untestable": 0
+  }
+ },
+ "not_replicating": {
+  "falcon-h1-7b|Finnish": [
+   "fails",
+   0.0,
+   11.4,
+   0.3,
+   0.0,
+   10.7,
+   32.6
+  ],
+  "falcon3-mamba-7b|Lithuanian": [
+   "fails",
+   0.4,
+   2.7,
+   0.4,
+   0.4,
+   2.7,
+   27.0
+  ],
+  "falcon3-mamba-7b|Finnish": [
+   "fails",
+   0.1,
+   12.8,
+   0.2,
+   0.1,
+   12.2,
+   41.9
+  ],
+  "gemma3-4b|Latvian": [
+   "fails",
+   2.8,
+   16.9,
+   4.6,
+   2.9,
+   16.2,
+   40.4
+  ],
+  "gemma3-4b|Lithuanian": [
+   "fails",
+   3.5,
+   23.1,
+   3.9,
+   3.1,
+   21.9,
+   48.9
+  ],
+  "granite4-h-micro|Finnish": [
+   "fails",
+   0.2,
+   17.7,
+   0.6,
+   0.2,
+   17.5,
+   50.4
+  ],
+  "granite4-micro|Finnish": [
+   "fails",
+   0.4,
+   10.0,
+   0.7,
+   0.5,
+   10.0,
+   37.4
+  ],
+  "llama3.1-8b|Latvian": [
+   "fails",
+   0.5,
+   8.2,
+   0.7,
+   0.5,
+   7.1,
+   39.6
+  ],
+  "llama3.1-8b|Lithuanian": [
+   "fails",
+   0.4,
+   11.4,
+   0.5,
+   0.4,
+   10.9,
+   45.0
+  ],
+  "mistral-7b-v0.3|Finnish": [
+   "fails",
+   0.0,
+   13.8,
+   0.1,
+   0.0,
+   13.3,
+   44.6
+  ],
+  "olmo2-7b|Lithuanian": [
+   "fails",
+   0.4,
+   4.1,
+   0.6,
+   0.5,
+   4.2,
+   26.9
+  ],
+  "olmo2-7b|Finnish": [
+   "fails",
+   1.5,
+   22.5,
+   2.1,
+   1.6,
+   22.2,
+   56.2
+  ],
+  "qwen2.5-1.5b|Chinese": [
+   "not needed",
+   76.6,
+   91.3,
+   78.3,
+   76.6,
+   91.3,
+   99.3
+  ],
+  "qwen2.5-3b|Finnish": [
+   "fails",
+   0.4,
+   9.9,
+   0.6,
+   0.4,
+   9.6,
+   32.1
+  ],
+  "qwen2.5-3b|Chinese": [
+   "not needed",
+   81.0,
+   93.2,
+   82.5,
+   81.0,
+   93.2,
+   99.8
+  ],
+  "qwen2.5-7b|Latvian": [
+   "fails",
+   1.7,
+   9.0,
+   1.9,
+   1.7,
+   8.6,
+   35.3
+  ],
+  "qwen2.5-7b|Lithuanian": [
+   "fails",
+   1.0,
+   10.8,
+   1.5,
+   0.6,
+   10.1,
+   34.8
+  ],
+  "qwen2.5-7b|Finnish": [
+   "fails",
+   1.9,
+   21.4,
+   2.7,
+   1.5,
+   21.2,
+   50.2
+  ],
+  "qwen2.5-7b|Chinese": [
+   "not needed",
+   80.0,
+   92.0,
+   81.4,
+   80.0,
+   92.0,
+   100.0
+  ],
+  "qwen3-8b|Latvian": [
+   "fails",
+   1.2,
+   11.4,
+   1.6,
+   1.2,
+   10.6,
+   33.3
+  ],
+  "qwen3-8b|Lithuanian": [
+   "fails",
+   0.7,
+   15.1,
+   1.0,
+   0.3,
+   14.5,
+   47.0
+  ],
+  "qwen3-8b|Finnish": [
+   "fails",
+   0.1,
+   20.3,
+   0.6,
+   0.1,
+   20.0,
+   51.2
+  ],
+  "xlstm-7b|Polish": [
+   "fails",
+   0.0,
+   10.9,
+   0.1,
+   0.0,
+   8.9,
+   38.4
+  ],
+  "xlstm-7b|Russian": [
+   "fails",
+   0.0,
+   23.1,
+   0.3,
+   0.0,
+   23.1,
+   71.1
+  ],
+  "xlstm-7b|Finnish": [
+   "fails",
+   0.0,
+   4.0,
+   0.0,
+   0.0,
+   4.1,
+   31.3
+  ],
+  "xlstm-7b|Arabic": [
+   "fails",
+   0.0,
+   12.4,
+   0.0,
+   0.0,
+   12.4,
+   57.3
+  ],
+  "zamba2-7b|Finnish": [
+   "fails",
+   0.0,
+   14.0,
+   0.0,
+   0.0,
+   14.1,
+   42.8
+  ]
+ },
+ "within_5_points_of_a_bar": {
+  "falcon3-mamba-7b|Arabic": [
+   "replicates",
+   "h1 25",
+   3.9
+  ],
+  "gemma3-4b|Russian": [
+   "replicates",
+   "random third",
+   1.6
+  ],
+  "gemma3-4b|Lithuanian": [
+   "fails",
+   "h1 25",
+   -1.9
+  ],
+  "gemma3-4b|Chinese": [
+   "replicates",
+   "random third",
+   2.8
+  ],
+  "gemma3-4b|Japanese": [
+   "replicates",
+   "random third",
+   0.2
+  ],
+  "olmo2-7b|Finnish": [
+   "fails",
+   "h1 25",
+   -2.5
+  ],
+  "qwen2.5-1.5b|Chinese": [
+   "not needed",
+   "gain 15",
+   -0.3
+  ],
+  "qwen2.5-3b|Chinese": [
+   "not needed",
+   "gain 15",
+   -2.7
+  ],
+  "qwen2.5-3b|Japanese": [
+   "replicates",
+   "random third",
+   4.7
+  ],
+  "qwen2.5-7b|Finnish": [
+   "fails",
+   "h1 25",
+   -3.6
+  ],
+  "qwen2.5-7b|Chinese": [
+   "not needed",
+   "gain 15",
+   -3.0
+  ],
+  "qwen3-8b|Finnish": [
+   "fails",
+   "h1 25",
+   -4.7
+  ],
+  "xlstm-7b|Russian": [
+   "fails",
+   "h1 25",
+   -1.9
+  ],
+  "zamba2-7b|Polish": [
+   "replicates",
+   "h1 25",
+   2.5
+  ]
+ },
+ "bars_moved": {
+  "gain 0.1, map 0.2": {
+   "testable": 144,
+   "replicates": 111
+  },
+  "gain 0.1, map 0.25": {
+   "testable": 135,
+   "replicates": 111
+  },
+  "gain 0.1, map 0.3": {
+   "testable": 133,
+   "replicates": 111
+  },
+  "gain 0.15, map 0.2": {
+   "testable": 144,
+   "replicates": 108
+  },
+  "gain 0.15, map 0.25": {
+   "testable": 135,
+   "replicates": 108
+  },
+  "gain 0.15, map 0.3": {
+   "testable": 133,
+   "replicates": 108
+  },
+  "gain 0.2, map 0.2": {
+   "testable": 144,
+   "replicates": 107
+  },
+  "gain 0.2, map 0.25": {
+   "testable": 135,
+   "replicates": 107
+  },
+  "gain 0.2, map 0.3": {
+   "testable": 133,
+   "replicates": 107
+  },
+  "gain 0.25, map 0.2": {
+   "testable": 144,
+   "replicates": 103
+  },
+  "gain 0.25, map 0.25": {
+   "testable": 135,
+   "replicates": 103
+  },
+  "gain 0.25, map 0.3": {
+   "testable": 133,
+   "replicates": 103
+  }
+ },
+ "other_depths_and_sentences": {
+  "set0|depth0": {
+   "testable": 135,
+   "replicates": 102,
+   "not_needed": 10,
+   "fails": 23,
+   "mean raw": 27.7,
+   "mean svd": 59.4,
+   "mean random": 30.5,
+   "mean raw:other": 71.9,
+   "mean svd:other": 80.4,
+   "mean random:other": 73.4,
+   "mean raw:new": 25.8,
+   "mean svd:new": 58.0,
+   "mean random:new": 28.5,
+   "spanish": 14,
+   "means_over_main_testable": {
+    "raw": 27.7,
+    "svd": 59.3,
+    "random": 30.5
+   }
+  },
+  "set0|depth1": {
+   "testable": 136,
+   "replicates": 107,
+   "not_needed": 4,
+   "fails": 25,
+   "mean raw": 19.1,
+   "mean svd": 56.1,
+   "mean random": 22.0,
+   "mean raw:other": 67.7,
+   "mean svd:other": 78.8,
+   "mean random:other": 69.8,
+   "mean raw:new": 17.2,
+   "mean svd:new": 54.7,
+   "mean random:new": 20.1,
+   "spanish": 14,
+   "means_over_main_testable": {
+    "raw": 19.2,
+    "svd": 56.5,
+    "random": 22.2
+   }
+  },
+  "set0|depth3": {
+   "testable": 136,
+   "replicates": 108,
+   "not_needed": 0,
+   "fails": 28,
+   "mean raw": 14.7,
+   "mean svd": 53.4,
+   "mean random": 17.9,
+   "mean raw:other": 67.3,
+   "mean svd:other": 77.3,
+   "mean random:other": 69.3,
+   "mean raw:new": 12.8,
+   "mean svd:new": 51.9,
+   "mean random:new": 15.9,
+   "spanish": 14,
+   "means_over_main_testable": {
+    "raw": 14.8,
+    "svd": 53.8,
+    "random": 18.1
+   }
+  },
+  "set0|depth4": {
+   "testable": 136,
+   "replicates": 113,
+   "not_needed": 0,
+   "fails": 23,
+   "mean raw": 16.8,
+   "mean svd": 54.9,
+   "mean random": 20.1,
+   "mean raw:other": 68.3,
+   "mean svd:other": 76.9,
+   "mean random:other": 70.1,
+   "mean raw:new": 14.6,
+   "mean svd:new": 53.1,
+   "mean random:new": 17.8,
+   "spanish": 14,
+   "means_over_main_testable": {
+    "raw": 16.9,
+    "svd": 55.3,
+    "random": 20.2
+   }
+  },
+  "set1|depth2": {
+   "testable": 134,
+   "replicates": 109,
+   "not_needed": 2,
+   "fails": 23,
+   "mean raw": 15.5,
+   "mean svd": 54.6,
+   "mean random": 18.6,
+   "mean raw:other": 67.5,
+   "mean svd:other": 78.2,
+   "mean random:other": 69.6,
+   "mean raw:new": 13.7,
+   "mean svd:new": 53.0,
+   "mean random:new": 16.7,
+   "spanish": 14,
+   "means_over_main_testable": {
+    "raw": 15.4,
+    "svd": 54.2,
+    "random": 18.5
+   }
+  }
+ },
+ "over_single_divisions": {
+  "replicates": [
+   101.0,
+   107.0,
+   111.025
+  ],
+  "mean raw": [
+   14.9,
+   16.5,
+   18.7025
+  ],
+  "mean svd": [
+   52.1,
+   55.3,
+   57.7025
+  ]
+ },
+ "words_resampled": {
+  "testable": [
+   133.0,
+   136.0,
+   141.0
+  ],
+  "replicates": [
+   106.0,
+   108.0,
+   112.0
+  ],
+  "mean raw": [
+   15.0,
+   16.4,
+   17.9
+  ],
+  "mean svd": [
+   52.6,
+   54.8,
+   57.1
+  ],
+  "mean random": [
+   18.1,
+   19.6,
+   21.2
+  ],
+  "mean svd:other": [
+   76.5,
+   78.2,
+   80.0
+  ],
+  "share": [
+   0.768,
+   0.8,
+   0.827
+  ]
+ },
+ "undecided_cells": {
+  "falcon3-mamba-7b|Arabic": 0.91,
+  "gemma3-4b|Lithuanian": 0.23,
+  "gemma3-4b|Japanese": 0.59,
+  "olmo2-7b|Finnish": 0.16,
+  "qwen2.5-1.5b|Chinese": 0.46,
+  "qwen2.5-3b|Chinese": 0.07,
+  "qwen2.5-7b|Finnish": 0.1,
+  "qwen2.5-7b|Chinese": 0.08,
+  "xlstm-7b|Russian": 0.2,
+  "zamba2-7b|Polish": 0.81
+ },
+ "table": {
+  "falcon-h1-7b|Spanish": [
+   34.1,
+   82.0,
+   41.0,
+   82.1,
+   81.5,
+   88.1,
+   91.6,
+   "replicates"
+  ],
+  "falcon-h1-7b|French": [
+   29.7,
+   75.6,
+   35.0,
+   76.3,
+   74.2,
+   83.9,
+   90.9,
+   "replicates"
+  ],
+  "falcon-h1-7b|German": [
+   20.8,
+   67.1,
+   24.5,
+   67.1,
+   65.8,
+   76.1,
+   86.4,
+   "replicates"
+  ],
+  "falcon-h1-7b|Polish": [
+   12.1,
+   62.6,
+   17.2,
+   61.9,
+   62.3,
+   73.0,
+   79.0,
+   "replicates"
+  ],
+  "falcon-h1-7b|Russian": [
+   30.3,
+   84.8,
+   37.5,
+   85.1,
+   83.5,
+   95.4,
+   97.2,
+   "replicates"
+  ],
+  "falcon-h1-7b|Latvian": [
+   0.9,
+   7.0,
+   1.1,
+   6.7,
+   7.4,
+   15.1,
+   18.7,
+   "untestable"
+  ],
+  "falcon-h1-7b|Lithuanian": [
+   0.4,
+   6.2,
+   0.7,
+   6.3,
+   5.8,
+   13.8,
+   21.5,
+   "untestable"
+  ],
+  "falcon-h1-7b|Finnish": [
+   0.0,
+   11.4,
+   0.3,
+   10.8,
+   11.7,
+   25.8,
+   32.6,
+   "fails"
+  ],
+  "falcon-h1-7b|Chinese": [
+   40.0,
+   87.2,
+   48.6,
+   87.2,
+   86.8,
+   95.7,
+   96.2,
+   "replicates"
+  ],
+  "falcon-h1-7b|Japanese": [
+   47.2,
+   89.0,
+   53.0,
+   89.2,
+   86.6,
+   96.2,
+   97.5,
+   "replicates"
+  ],
+  "falcon-h1-7b|Arabic": [
+   12.4,
+   75.0,
+   17.4,
+   75.7,
+   72.8,
+   92.9,
+   94.8,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|Spanish": [
+   12.4,
+   69.0,
+   17.5,
+   70.2,
+   66.8,
+   79.2,
+   88.6,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|French": [
+   13.6,
+   65.8,
+   17.6,
+   66.7,
+   63.5,
+   72.1,
+   82.2,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|German": [
+   12.2,
+   54.1,
+   15.3,
+   54.9,
+   52.1,
+   74.2,
+   85.8,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|Polish": [
+   2.5,
+   39.8,
+   3.9,
+   38.8,
+   39.4,
+   49.6,
+   67.2,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|Russian": [
+   5.6,
+   59.0,
+   7.7,
+   58.4,
+   58.8,
+   85.4,
+   91.0,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|Latvian": [
+   1.1,
+   3.8,
+   1.2,
+   4.0,
+   3.2,
+   13.1,
+   17.7,
+   "untestable"
+  ],
+  "falcon3-mamba-7b|Lithuanian": [
+   0.4,
+   2.7,
+   0.4,
+   2.6,
+   2.5,
+   14.2,
+   27.0,
+   "fails"
+  ],
+  "falcon3-mamba-7b|Finnish": [
+   0.1,
+   12.8,
+   0.2,
+   12.0,
+   13.5,
+   31.1,
+   41.9,
+   "fails"
+  ],
+  "falcon3-mamba-7b|Chinese": [
+   10.3,
+   65.0,
+   14.6,
+   65.2,
+   64.3,
+   94.1,
+   95.4,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|Japanese": [
+   6.4,
+   60.8,
+   9.8,
+   60.8,
+   60.6,
+   89.5,
+   91.3,
+   "replicates"
+  ],
+  "falcon3-mamba-7b|Arabic": [
+   0.7,
+   28.9,
+   1.8,
+   29.2,
+   28.3,
+   60.3,
+   63.6,
+   "replicates"
+  ],
+  "gemma3-4b|Spanish": [
+   18.1,
+   65.0,
+   26.1,
+   59.8,
+   58.4,
+   33.9,
+   83.9,
+   "replicates"
+  ],
+  "gemma3-4b|French": [
+   19.1,
+   63.7,
+   25.1,
+   58.7,
+   58.2,
+   31.7,
+   82.0,
+   "replicates"
+  ],
+  "gemma3-4b|German": [
+   10.0,
+   57.7,
+   15.3,
+   50.4,
+   52.1,
+   23.5,
+   86.9,
+   "replicates"
+  ],
+  "gemma3-4b|Polish": [
+   14.5,
+   47.4,
+   20.2,
+   50.4,
+   36.4,
+   31.5,
+   74.7,
+   "replicates"
+  ],
+  "gemma3-4b|Russian": [
+   26.9,
+   52.3,
+   33.8,
+   47.0,
+   49.4,
+   51.8,
+   96.6,
+   "replicates"
+  ],
+  "gemma3-4b|Latvian": [
+   2.8,
+   16.9,
+   4.6,
+   18.7,
+   14.0,
+   10.2,
+   40.4,
+   "fails"
+  ],
+  "gemma3-4b|Lithuanian": [
+   3.5,
+   23.1,
+   3.9,
+   25.8,
+   17.8,
+   11.7,
+   48.9,
+   "fails"
+  ],
+  "gemma3-4b|Finnish": [
+   4.8,
+   34.8,
+   7.6,
+   35.6,
+   26.6,
+   19.3,
+   58.9,
+   "replicates"
+  ],
+  "gemma3-4b|Chinese": [
+   18.3,
+   45.2,
+   24.4,
+   41.8,
+   41.0,
+   47.6,
+   92.6,
+   "replicates"
+  ],
+  "gemma3-4b|Japanese": [
+   13.7,
+   30.5,
+   19.0,
+   38.5,
+   30.2,
+   41.6,
+   96.2,
+   "replicates"
+  ],
+  "gemma3-4b|Arabic": [
+   13.3,
+   57.0,
+   18.6,
+   51.9,
+   45.7,
+   37.0,
+   78.5,
+   "replicates"
+  ],
+  "granite4-h-micro|Spanish": [
+   18.4,
+   74.1,
+   22.3,
+   74.2,
+   73.2,
+   76.0,
+   86.3,
+   "replicates"
+  ],
+  "granite4-h-micro|French": [
+   22.2,
+   72.0,
+   27.3,
+   71.7,
+   71.0,
+   77.4,
+   86.4,
+   "replicates"
+  ],
+  "granite4-h-micro|German": [
+   15.4,
+   65.2,
+   20.5,
+   65.2,
+   65.0,
+   76.4,
+   84.0,
+   "replicates"
+  ],
+  "granite4-h-micro|Polish": [
+   0.9,
+   36.0,
+   2.7,
+   35.9,
+   36.1,
+   49.3,
+   63.6,
+   "replicates"
+  ],
+  "granite4-h-micro|Russian": [
+   10.1,
+   69.3,
+   15.7,
+   69.0,
+   69.3,
+   84.4,
+   90.2,
+   "replicates"
+  ],
+  "granite4-h-micro|Latvian": [
+   0.2,
+   4.7,
+   0.6,
+   4.6,
+   4.8,
+   15.9,
+   21.7,
+   "untestable"
+  ],
+  "granite4-h-micro|Lithuanian": [
+   0.2,
+   3.6,
+   0.3,
+   3.5,
+   3.6,
+   14.8,
+   20.3,
+   "untestable"
+  ],
+  "granite4-h-micro|Finnish": [
+   0.2,
+   17.7,
+   0.6,
+   17.3,
+   18.3,
+   41.4,
+   50.4,
+   "fails"
+  ],
+  "granite4-h-micro|Chinese": [
+   28.8,
+   85.0,
+   35.5,
+   85.1,
+   84.9,
+   94.2,
+   96.2,
+   "replicates"
+  ],
+  "granite4-h-micro|Japanese": [
+   32.1,
+   86.4,
+   39.6,
+   86.5,
+   86.2,
+   97.0,
+   97.2,
+   "replicates"
+  ],
+  "granite4-h-micro|Arabic": [
+   0.7,
+   51.9,
+   3.2,
+   51.9,
+   51.9,
+   77.7,
+   81.4,
+   "replicates"
+  ],
+  "granite4-micro|Spanish": [
+   29.1,
+   70.0,
+   32.8,
+   70.0,
+   69.8,
+   83.1,
+   86.9,
+   "replicates"
+  ],
+  "granite4-micro|French": [
+   31.1,
+   71.9,
+   34.8,
+   71.9,
+   71.0,
+   78.8,
+   86.2,
+   "replicates"
+  ],
+  "granite4-micro|German": [
+   26.8,
+   67.1,
+   30.7,
+   67.3,
+   66.6,
+   77.6,
+   84.4,
+   "replicates"
+  ],
+  "granite4-micro|Polish": [
+   3.4,
+   31.4,
+   4.9,
+   31.1,
+   31.3,
+   50.2,
+   59.7,
+   "replicates"
+  ],
+  "granite4-micro|Russian": [
+   21.2,
+   73.2,
+   25.2,
+   73.0,
+   73.0,
+   88.7,
+   91.3,
+   "replicates"
+  ],
+  "granite4-micro|Latvian": [
+   0.4,
+   3.9,
+   0.7,
+   3.9,
+   3.9,
+   13.2,
+   18.6,
+   "untestable"
+  ],
+  "granite4-micro|Lithuanian": [
+   0.4,
+   2.8,
+   0.4,
+   2.8,
+   2.9,
+   14.4,
+   22.3,
+   "untestable"
+  ],
+  "granite4-micro|Finnish": [
+   0.4,
+   10.0,
+   0.7,
+   10.1,
+   10.1,
+   31.7,
+   37.4,
+   "fails"
+  ],
+  "granite4-micro|Chinese": [
+   39.7,
+   82.6,
+   43.9,
+   82.5,
+   82.4,
+   94.7,
+   94.9,
+   "replicates"
+  ],
+  "granite4-micro|Japanese": [
+   41.8,
+   82.8,
+   47.0,
+   82.9,
+   82.7,
+   97.7,
+   97.8,
+   "replicates"
+  ],
+  "granite4-micro|Arabic": [
+   3.1,
+   52.3,
+   5.6,
+   52.3,
+   52.3,
+   78.1,
+   81.9,
+   "replicates"
+  ],
+  "llama3.1-8b|Spanish": [
+   11.2,
+   70.9,
+   15.7,
+   71.5,
+   70.0,
+   76.5,
+   88.1,
+   "replicates"
+  ],
+  "llama3.1-8b|French": [
+   15.6,
+   65.8,
+   19.5,
+   65.2,
+   65.0,
+   74.0,
+   83.3,
+   "replicates"
+  ],
+  "llama3.1-8b|German": [
+   9.2,
+   57.7,
+   12.7,
+   57.8,
+   57.3,
+   75.0,
+   84.8,
+   "replicates"
+  ],
+  "llama3.1-8b|Polish": [
+   0.6,
+   52.5,
+   3.5,
+   52.3,
+   52.4,
+   65.2,
+   78.3,
+   "replicates"
+  ],
+  "llama3.1-8b|Russian": [
+   5.7,
+   68.6,
+   10.7,
+   68.6,
+   68.5,
+   93.2,
+   95.2,
+   "replicates"
+  ],
+  "llama3.1-8b|Latvian": [
+   0.5,
+   8.2,
+   0.7,
+   7.7,
+   8.6,
+   27.1,
+   39.6,
+   "fails"
+  ],
+  "llama3.1-8b|Lithuanian": [
+   0.4,
+   11.4,
+   0.5,
+   10.9,
+   12.0,
+   31.4,
+   45.0,
+   "fails"
+  ],
+  "llama3.1-8b|Finnish": [
+   0.4,
+   30.8,
+   1.0,
+   30.0,
+   31.3,
+   53.1,
+   60.7,
+   "replicates"
+  ],
+  "llama3.1-8b|Chinese": [
+   7.8,
+   72.6,
+   14.7,
+   72.1,
+   72.9,
+   94.8,
+   96.8,
+   "replicates"
+  ],
+  "llama3.1-8b|Japanese": [
+   10.4,
+   73.3,
+   16.3,
+   73.4,
+   73.0,
+   97.7,
+   98.3,
+   "replicates"
+  ],
+  "llama3.1-8b|Arabic": [
+   1.1,
+   62.3,
+   3.5,
+   62.1,
+   62.6,
+   88.7,
+   90.0,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|Spanish": [
+   10.0,
+   65.9,
+   13.8,
+   65.8,
+   65.0,
+   67.5,
+   83.9,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|French": [
+   14.8,
+   61.0,
+   17.6,
+   61.1,
+   59.5,
+   66.7,
+   78.5,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|German": [
+   8.0,
+   51.7,
+   10.2,
+   51.7,
+   51.7,
+   68.7,
+   82.5,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|Polish": [
+   0.9,
+   47.4,
+   2.3,
+   46.7,
+   46.5,
+   52.9,
+   78.5,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|Russian": [
+   3.7,
+   73.9,
+   7.5,
+   73.5,
+   74.2,
+   90.0,
+   95.1,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|Latvian": [
+   0.5,
+   4.4,
+   0.7,
+   4.4,
+   4.3,
+   13.1,
+   21.8,
+   "untestable"
+  ],
+  "mistral-7b-v0.3|Lithuanian": [
+   0.4,
+   4.0,
+   0.5,
+   3.8,
+   4.1,
+   13.4,
+   24.2,
+   "untestable"
+  ],
+  "mistral-7b-v0.3|Finnish": [
+   0.0,
+   13.8,
+   0.1,
+   13.0,
+   14.7,
+   33.0,
+   44.6,
+   "fails"
+  ],
+  "mistral-7b-v0.3|Chinese": [
+   2.1,
+   56.6,
+   5.0,
+   56.1,
+   56.0,
+   90.5,
+   94.9,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|Japanese": [
+   1.5,
+   52.1,
+   3.8,
+   52.1,
+   52.0,
+   90.8,
+   93.2,
+   "replicates"
+  ],
+  "mistral-7b-v0.3|Arabic": [
+   0.5,
+   36.4,
+   1.3,
+   36.6,
+   35.9,
+   63.4,
+   71.4,
+   "replicates"
+  ],
+  "olmo2-7b|Spanish": [
+   21.3,
+   69.2,
+   25.5,
+   69.2,
+   68.6,
+   80.2,
+   88.2,
+   "replicates"
+  ],
+  "olmo2-7b|French": [
+   30.3,
+   67.6,
+   33.5,
+   68.0,
+   66.9,
+   80.9,
+   84.7,
+   "replicates"
+  ],
+  "olmo2-7b|German": [
+   19.9,
+   57.4,
+   22.7,
+   57.6,
+   57.2,
+   75.2,
+   85.3,
+   "replicates"
+  ],
+  "olmo2-7b|Polish": [
+   2.8,
+   32.1,
+   4.2,
+   32.0,
+   31.6,
+   50.0,
+   64.9,
+   "replicates"
+  ],
+  "olmo2-7b|Russian": [
+   21.8,
+   65.0,
+   24.7,
+   64.8,
+   65.0,
+   88.3,
+   89.6,
+   "replicates"
+  ],
+  "olmo2-7b|Latvian": [
+   0.9,
+   4.7,
+   1.1,
+   4.6,
+   4.7,
+   14.3,
+   21.2,
+   "untestable"
+  ],
+  "olmo2-7b|Lithuanian": [
+   0.4,
+   4.1,
+   0.6,
+   4.3,
+   3.9,
+   18.6,
+   26.9,
+   "fails"
+  ],
+  "olmo2-7b|Finnish": [
+   1.5,
+   22.5,
+   2.1,
+   22.0,
+   22.8,
+   51.2,
+   56.2,
+   "fails"
+  ],
+  "olmo2-7b|Chinese": [
+   12.6,
+   66.2,
+   17.0,
+   66.2,
+   65.9,
+   90.4,
+   92.1,
+   "replicates"
+  ],
+  "olmo2-7b|Japanese": [
+   10.2,
+   64.2,
+   13.5,
+   64.1,
+   64.3,
+   89.7,
+   89.9,
+   "replicates"
+  ],
+  "olmo2-7b|Arabic": [
+   5.3,
+   45.4,
+   7.6,
+   45.4,
+   45.4,
+   74.3,
+   77.6,
+   "replicates"
+  ],
+  "qwen2.5-1.5b|Spanish": [
+   31.1,
+   78.8,
+   37.2,
+   78.5,
+   78.1,
+   87.0,
+   88.4,
+   "replicates"
+  ],
+  "qwen2.5-1.5b|French": [
+   35.1,
+   76.7,
+   39.8,
+   77.0,
+   76.2,
+   85.9,
+   86.9,
+   "replicates"
+  ],
+  "qwen2.5-1.5b|German": [
+   18.9,
+   67.6,
+   23.4,
+   67.5,
+   67.2,
+   80.2,
+   87.1,
+   "replicates"
+  ],
+  "qwen2.5-1.5b|Polish": [
+   4.7,
+   41.8,
+   7.0,
+   41.7,
+   41.7,
+   56.9,
+   62.3,
+   "replicates"
+  ],
+  "qwen2.5-1.5b|Russian": [
+   37.4,
+   84.4,
+   42.5,
+   84.3,
+   84.0,
+   93.1,
+   94.2,
+   "replicates"
+  ],
+  "qwen2.5-1.5b|Latvian": [
+   0.3,
+   3.8,
+   0.9,
+   3.8,
+   3.7,
+   10.4,
+   13.3,
+   "untestable"
+  ],
+  "qwen2.5-1.5b|Lithuanian": [
+   0.4,
+   1.5,
+   0.4,
+   1.6,
+   1.3,
+   8.9,
+   12.6,
+   "untestable"
+  ],
+  "qwen2.5-1.5b|Finnish": [
+   0.0,
+   1.6,
+   0.0,
+   1.4,
+   1.9,
+   16.0,
+   21.2,
+   "untestable"
+  ],
+  "qwen2.5-1.5b|Chinese": [
+   76.6,
+   91.3,
+   78.3,
+   91.5,
+   90.9,
+   98.2,
+   99.3,
+   "not needed"
+  ],
+  "qwen2.5-1.5b|Japanese": [
+   56.8,
+   84.9,
+   60.8,
+   85.0,
+   84.9,
+   96.3,
+   95.9,
+   "replicates"
+  ],
+  "qwen2.5-1.5b|Arabic": [
+   5.8,
+   71.0,
+   11.4,
+   71.1,
+   70.9,
+   87.0,
+   88.3,
+   "replicates"
+  ],
+  "qwen2.5-3b|Spanish": [
+   46.8,
+   83.0,
+   51.1,
+   83.1,
+   82.4,
+   91.5,
+   91.4,
+   "replicates"
+  ],
+  "qwen2.5-3b|French": [
+   58.5,
+   80.4,
+   60.7,
+   80.9,
+   80.0,
+   89.7,
+   87.9,
+   "replicates"
+  ],
+  "qwen2.5-3b|German": [
+   34.5,
+   70.3,
+   38.1,
+   70.4,
+   70.1,
+   82.4,
+   87.7,
+   "replicates"
+  ],
+  "qwen2.5-3b|Polish": [
+   18.8,
+   53.4,
+   21.9,
+   53.3,
+   53.3,
+   68.5,
+   70.7,
+   "replicates"
+  ],
+  "qwen2.5-3b|Russian": [
+   59.2,
+   90.3,
+   62.8,
+   90.3,
+   90.4,
+   97.7,
+   97.4,
+   "replicates"
+  ],
+  "qwen2.5-3b|Latvian": [
+   2.0,
+   4.3,
+   2.3,
+   4.3,
+   4.4,
+   13.2,
+   17.4,
+   "untestable"
+  ],
+  "qwen2.5-3b|Lithuanian": [
+   0.5,
+   4.2,
+   0.5,
+   4.3,
+   4.0,
+   14.5,
+   18.8,
+   "untestable"
+  ],
+  "qwen2.5-3b|Finnish": [
+   0.4,
+   9.9,
+   0.6,
+   9.8,
+   10.0,
+   29.7,
+   32.1,
+   "fails"
+  ],
+  "qwen2.5-3b|Chinese": [
+   81.0,
+   93.2,
+   82.5,
+   93.2,
+   93.1,
+   99.8,
+   99.8,
+   "not needed"
+  ],
+  "qwen2.5-3b|Japanese": [
+   69.6,
+   91.8,
+   72.3,
+   91.9,
+   91.7,
+   98.6,
+   99.0,
+   "replicates"
+  ],
+  "qwen2.5-3b|Arabic": [
+   21.0,
+   78.8,
+   28.2,
+   78.9,
+   78.6,
+   94.6,
+   94.9,
+   "replicates"
+  ],
+  "qwen2.5-7b|Spanish": [
+   48.2,
+   82.7,
+   52.8,
+   82.9,
+   82.1,
+   92.8,
+   91.6,
+   "replicates"
+  ],
+  "qwen2.5-7b|French": [
+   48.7,
+   76.5,
+   51.4,
+   76.9,
+   75.5,
+   87.3,
+   86.7,
+   "replicates"
+  ],
+  "qwen2.5-7b|German": [
+   27.8,
+   66.7,
+   31.0,
+   66.8,
+   66.3,
+   80.0,
+   87.5,
+   "replicates"
+  ],
+  "qwen2.5-7b|Polish": [
+   21.2,
+   61.9,
+   25.6,
+   61.8,
+   61.7,
+   78.3,
+   80.8,
+   "replicates"
+  ],
+  "qwen2.5-7b|Russian": [
+   47.3,
+   84.3,
+   51.9,
+   84.4,
+   84.0,
+   97.1,
+   96.6,
+   "replicates"
+  ],
+  "qwen2.5-7b|Latvian": [
+   1.7,
+   9.0,
+   1.9,
+   8.9,
+   9.3,
+   26.2,
+   35.3,
+   "fails"
+  ],
+  "qwen2.5-7b|Lithuanian": [
+   1.0,
+   10.8,
+   1.5,
+   10.7,
+   10.9,
+   26.1,
+   34.8,
+   "fails"
+  ],
+  "qwen2.5-7b|Finnish": [
+   1.9,
+   21.4,
+   2.7,
+   21.2,
+   21.8,
+   43.1,
+   50.2,
+   "fails"
+  ],
+  "qwen2.5-7b|Chinese": [
+   80.0,
+   92.0,
+   81.4,
+   92.1,
+   91.6,
+   100.0,
+   100.0,
+   "not needed"
+  ],
+  "qwen2.5-7b|Japanese": [
+   66.8,
+   90.2,
+   69.5,
+   90.3,
+   89.8,
+   99.4,
+   99.3,
+   "replicates"
+  ],
+  "qwen2.5-7b|Arabic": [
+   17.5,
+   79.1,
+   24.9,
+   79.2,
+   79.0,
+   96.6,
+   95.8,
+   "replicates"
+  ],
+  "qwen3-8b|Spanish": [
+   15.4,
+   76.2,
+   20.8,
+   76.1,
+   75.3,
+   82.3,
+   88.2,
+   "replicates"
+  ],
+  "qwen3-8b|French": [
+   17.6,
+   67.7,
+   21.6,
+   67.6,
+   67.0,
+   72.2,
+   82.7,
+   "replicates"
+  ],
+  "qwen3-8b|German": [
+   11.3,
+   59.3,
+   14.4,
+   59.8,
+   58.0,
+   77.0,
+   86.6,
+   "replicates"
+  ],
+  "qwen3-8b|Polish": [
+   1.9,
+   56.0,
+   5.4,
+   55.6,
+   56.0,
+   66.0,
+   77.4,
+   "replicates"
+  ],
+  "qwen3-8b|Russian": [
+   20.8,
+   79.9,
+   27.5,
+   80.1,
+   79.5,
+   93.8,
+   95.1,
+   "replicates"
+  ],
+  "qwen3-8b|Latvian": [
+   1.2,
+   11.4,
+   1.6,
+   11.3,
+   11.7,
+   25.1,
+   33.3,
+   "fails"
+  ],
+  "qwen3-8b|Lithuanian": [
+   0.7,
+   15.1,
+   1.0,
+   14.7,
+   15.5,
+   32.4,
+   47.0,
+   "fails"
+  ],
+  "qwen3-8b|Finnish": [
+   0.1,
+   20.3,
+   0.6,
+   19.8,
+   20.7,
+   40.4,
+   51.2,
+   "fails"
+  ],
+  "qwen3-8b|Chinese": [
+   53.6,
+   82.2,
+   57.9,
+   82.8,
+   64.4,
+   92.1,
+   93.6,
+   "replicates"
+  ],
+  "qwen3-8b|Japanese": [
+   33.0,
+   73.3,
+   37.5,
+   74.8,
+   58.1,
+   89.9,
+   91.0,
+   "replicates"
+  ],
+  "qwen3-8b|Arabic": [
+   4.0,
+   70.8,
+   8.3,
+   70.7,
+   70.7,
+   93.1,
+   92.9,
+   "replicates"
+  ],
+  "xlstm-7b|Spanish": [
+   4.7,
+   47.4,
+   6.2,
+   45.8,
+   47.0,
+   42.0,
+   78.8,
+   "replicates"
+  ],
+  "xlstm-7b|French": [
+   9.7,
+   48.4,
+   11.0,
+   47.9,
+   47.6,
+   42.4,
+   76.0,
+   "replicates"
+  ],
+  "xlstm-7b|German": [
+   5.9,
+   35.2,
+   6.5,
+   34.4,
+   35.3,
+   36.2,
+   74.8,
+   "replicates"
+  ],
+  "xlstm-7b|Polish": [
+   0.0,
+   10.9,
+   0.1,
+   9.7,
+   10.8,
+   13.5,
+   38.4,
+   "fails"
+  ],
+  "xlstm-7b|Russian": [
+   0.0,
+   23.1,
+   0.3,
+   23.1,
+   22.8,
+   53.0,
+   71.1,
+   "fails"
+  ],
+  "xlstm-7b|Latvian": [
+   0.1,
+   1.8,
+   0.1,
+   1.6,
+   1.8,
+   4.6,
+   11.6,
+   "untestable"
+  ],
+  "xlstm-7b|Lithuanian": [
+   0.4,
+   1.1,
+   0.4,
+   1.1,
+   0.8,
+   4.1,
+   10.8,
+   "untestable"
+  ],
+  "xlstm-7b|Finnish": [
+   0.0,
+   4.0,
+   0.0,
+   3.7,
+   4.2,
+   13.2,
+   31.3,
+   "fails"
+  ],
+  "xlstm-7b|Chinese": [
+   1.5,
+   52.7,
+   2.4,
+   52.2,
+   51.1,
+   79.4,
+   90.6,
+   "replicates"
+  ],
+  "xlstm-7b|Japanese": [
+   0.3,
+   51.9,
+   1.3,
+   51.3,
+   51.5,
+   75.9,
+   89.3,
+   "replicates"
+  ],
+  "xlstm-7b|Arabic": [
+   0.0,
+   12.4,
+   0.0,
+   11.3,
+   13.0,
+   34.9,
+   57.3,
+   "fails"
+  ],
+  "zamba2-7b|Spanish": [
+   8.3,
+   64.7,
+   11.6,
+   65.8,
+   62.2,
+   63.5,
+   85.8,
+   "replicates"
+  ],
+  "zamba2-7b|French": [
+   13.1,
+   59.1,
+   15.9,
+   59.4,
+   55.7,
+   63.6,
+   79.5,
+   "replicates"
+  ],
+  "zamba2-7b|German": [
+   9.4,
+   49.4,
+   11.6,
+   49.4,
+   49.0,
+   61.1,
+   81.0,
+   "replicates"
+  ],
+  "zamba2-7b|Polish": [
+   0.8,
+   27.5,
+   1.6,
+   26.9,
+   25.5,
+   33.8,
+   62.7,
+   "replicates"
+  ],
+  "zamba2-7b|Russian": [
+   1.4,
+   45.7,
+   3.4,
+   45.7,
+   43.7,
+   67.0,
+   84.5,
+   "replicates"
+  ],
+  "zamba2-7b|Latvian": [
+   0.6,
+   3.8,
+   0.9,
+   3.5,
+   3.4,
+   11.0,
+   18.6,
+   "untestable"
+  ],
+  "zamba2-7b|Lithuanian": [
+   0.4,
+   3.1,
+   0.5,
+   2.8,
+   3.1,
+   10.0,
+   23.1,
+   "untestable"
+  ],
+  "zamba2-7b|Finnish": [
+   0.0,
+   14.0,
+   0.0,
+   12.2,
+   12.9,
+   29.0,
+   42.8,
+   "fails"
+  ],
+  "zamba2-7b|Chinese": [
+   4.5,
+   61.4,
+   8.1,
+   61.2,
+   59.4,
+   86.7,
+   93.1,
+   "replicates"
+  ],
+  "zamba2-7b|Japanese": [
+   3.6,
+   55.1,
+   6.1,
+   54.9,
+   54.1,
+   87.6,
+   91.5,
+   "replicates"
+  ],
+  "zamba2-7b|Arabic": [
+   0.5,
+   33.5,
+   0.8,
+   33.3,
+   32.6,
+   66.6,
+   77.4,
+   "replicates"
+  ]
+ }
+}

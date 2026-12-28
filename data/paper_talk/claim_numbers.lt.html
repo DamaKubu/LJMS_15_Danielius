@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skaičiai faile claim.tex ir iš kur jie paimti</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='8' r='4' fill='%23257de0'/%3E%3Ccircle cx='11' cy='8' r='4' fill='%23f47230'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1b1b;--soft:#5d5d5d;--rule:#dedede;--card:#f5f5f3;--link:#1a5fb4;--one:#257de0;--two:#e8662a;--paper:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#ececea;--soft:#a8a8a4;--rule:#3a3b3f;--card:#222327;--link:#8dbcff;--one:#5aa2f5;--two:#ff8a52;--paper:#fbfbf8}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+main,header,footer{max-width:800px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:56px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,46px);margin:0 0 10px}
+.sub{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px;color:var(--soft);margin:0 0 22px}
+.author{font-size:20px;margin:0 0 4px}
+.venue{color:var(--soft);margin:0 0 24px;font-size:16px}
+h2{font-size:29px;margin:64px 0 14px;text-align:center}
+h3{font-size:22px;margin:44px 0 10px}
+p{margin:0 0 14px}
+a{color:var(--link)}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 8px}
+.buttons a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
+.buttons a.quiet{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.buttons a:hover{opacity:.82}
+:focus-visible{outline:3px solid var(--one);outline-offset:3px}
+.abstract{text-align:justify;hyphens:auto}
+figure{margin:26px 0}
+figure img{display:block;width:100%;height:auto;background:var(--paper);border-radius:8px;padding:12px}
+figcaption{font-size:15px;line-height:1.5;color:var(--soft);margin-top:10px}
+.wide{width:min(1000px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%)}
+.not{border-left:3px solid var(--two);padding:2px 0 2px 14px;margin:14px 0}
+.not b{font-weight:600}
+ol.three{padding-left:1.3em;margin:0 0 14px}
+ol.three li{margin-bottom:10px}
+ul{padding-left:1.2em;margin:0 0 14px}
+li{margin-bottom:6px}
+.bars{background:var(--card);border-radius:8px;padding:18px 18px 8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;margin-bottom:14px}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{grid-column:1/-1;display:block;height:14px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--w) 100% no-repeat var(--rule)}
+.maps{background:var(--card);border-radius:8px;padding:14px}
+.maps svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.maps text{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--tone)}
+.control{display:grid;gap:2px;margin-top:8px}
+.control label{font-weight:600;font-size:16px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--one);cursor:pointer}
+button{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:6px 16px;border-radius:20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;justify-self:start}
+pre{background:var(--card);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+code{font:14px ui-monospace,Menlo,Consolas,monospace}
+.refs li{margin-bottom:10px}
+footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--rule);margin-top:64px;padding-top:18px;padding-bottom:48px;text-align:center}
+@media(max-width:600px){body{font-size:16px}header{padding-top:36px}h2{font-size:25px;margin-top:48px}.abstract{text-align:left}figure img{padding:6px}.maps{padding:8px}.wide{width:auto;margin-left:0;transform:none}.maps text{font-size:19px}}
+.lang{position:absolute;top:10px;right:14px;font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--soft)}
+.lang a,.lang b{display:inline-block;padding:8px 6px;text-decoration:none}
+.lang b{color:var(--ink);border-bottom:2px solid var(--one)}
+.lede{font-family:Georgia,"Times New Roman",Times,serif;font-size:22px;line-height:1.45;margin:44px 0 22px}
+.q{display:block;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:5px}
+ol.qs{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ol.qs li{background:var(--card);border-radius:8px;padding:14px 16px;margin:0}
+ol.steps{list-style:none;padding:0;margin:0 0 14px}
+ol.steps li{border-left:3px solid var(--one);padding:2px 0 2px 14px;margin-bottom:16px}
+h3.plain{font-size:19px;margin:22px 0 10px}
+.saying{font-style:italic}
+.extra{border-top:1px solid var(--rule);margin-top:64px}
+.extra h2{margin-top:44px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:600px){ol.qs{grid-template-columns:1fr}.lede{font-size:19px;margin-top:32px}}
+</style>
+<style>main{padding-top:32px;padding-bottom:64px}h1{font-size:34px;margin:18px 0 18px}h2{text-align:left;font-size:25px;margin:40px 0 12px}
+.scroll{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;font-size:15px;line-height:1.4}th,td{border-bottom:1px solid var(--rule);padding:7px 12px;text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
+blockquote{border-left:3px solid var(--rule);margin:0 0 14px;padding-left:14px;color:var(--soft)}</style></head><body><nav class="lang" aria-label="Kalba"><b aria-current="page">LT</b> | <a href="claim_numbers.html" lang="en" hreflang="en">EN</a></nav>
+<main><p><a href="../../index.html">← Atgal į puslapį</a></p>
+<h1>Skaičiai faile claim.tex ir iš kur jie paimti</h1>
+<blockquote>
+<p>2026 m. gruodžio 28 d. versija, „Three small experiments“ (claim.tex), perrašyta pagal pranešimo giją: 2 skyrius – klausimas (žaidimas su slaptažodžiu), 3 skyrius – klystantis skaičiuotuvas, 4 skyrius – dog ir perro, 5 skyrius – ko nežinome, A priedas – posūkis tarp dviejų modelių, B priedas su 1 lentele „Details of the experiments“. 1 ir 3 paveikslai – eskizai, 2 paveikslas – rėmimasis skaičiuotuvu, 4 paveikslas – vertimas pagal sluoksnį. Straipsnyje dabar minimi tik keli skaičiai; kitos eilutės žemiau (skaitvardžiai, 14 tinklų sutapimas, dėmesio galvos, Gemma, Pythia, atskiri sluoksniai) yra matavimai, kurių tekste nebėra, o žodžiai „patikra (a)“, „patikra (b)“, „paslėpta“, „trūksta“, „2 lentelė“ ir skyrių numeriai lentelėse yra iš ankstesnių juodraščių. Šioje versijoje nepasikeitė nė vienas skaičius.</p>
+</blockquote>
+<p>Perskaičiuota 2026 m. gruodžio 28 d. komanda <code>python3 claim_check.py</code> (tik skaito; keliai žemiau nurodyti nuo <code>results/deep/</code>). Stulpelyje „Perskaičiuota“ pateikta reikšmė iš json arba npz failo prieš apvalinimą. Paveikslai: <code>python3 claim_figures.py</code>.</p>
+<h2>Vertimas (4 skyrius; 1 lentelės eilutės „Translation“; 4 paveikslas)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tekste</th>
+<th>Perskaičiuota</th>
+<th>Šaltinis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31 % paprastas testas, Qwen2.5 1.5B, ispanų kalba</td>
+<td>30,9</td>
+<td>second_reader/lang_q1.5B.json, main, none.all (500 padalijimų)</td>
+</tr>
+<tr>
+<td>79 % pašalinus kalbos kryptį</td>
+<td>78,6</td>
+<td>ten pat, pc1.all</td>
+</tr>
+<tr>
+<td>87 % tarp ispaniškų kandidatų, nieko nepašalinus</td>
+<td>86,8</td>
+<td>ten pat, none.other</td>
+</tr>
+<tr>
+<td>„dalis pasikeičia vienu punktu“</td>
+<td>86,8 -&gt; 88,3</td>
+<td>ten pat, pc1.other</td>
+</tr>
+<tr>
+<td>atsitiktinė kryptis 31 % („nieko nekeičia“)</td>
+<td>30,9 / 31,1</td>
+<td>ten pat, rand_whole.all / rand_span.all</td>
+</tr>
+<tr>
+<td>119 kitų žodžių, 120 žodžių, 60 + 60 porų, dešimt grupių, aštuoni sakiniai, gylis 0,45</td>
+<td>–</td>
+<td>shapes/RESULTS_languages.md, metodas</td>
+</tr>
+<tr>
+<td>13 sluoksnis iš 28; 500 padalijimų</td>
+<td>–</td>
+<td>second_reader/RESULTS.md</td>
+</tr>
+<tr>
+<td>kryptis = kalbų vidurkių skirtumas, kosinusas didesnis nei 0,99</td>
+<td>0,996</td>
+<td>second_reader/lang_q1.5B.json, cos_pc1_mean</td>
+</tr>
+<tr>
+<td>(a) dalis viduriniuose sluoksniuose viršija 80 %</td>
+<td>4–21 sluoksniai</td>
+<td>tas pats failas, raktas layers</td>
+</tr>
+<tr>
+<td>paprastas testas 67 % po 6 sluoksnio</td>
+<td>66,5</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>„pirmuose sluoksniuose (a) dalis negalioja“</td>
+<td>30, 35, 43 % 0, 1, 2 sluoksniuose</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>14 modelių, 11 kalbų, 154 langeliai, 132 su bendru žemėlapiu</td>
+<td>154, 132</td>
+<td>shapes/runs/langs/*.json (Qwen2.5 0.5B neįtrauktas, kaip ir shapes/RESULTS_languages.md)</td>
+</tr>
+<tr>
+<td>132 langeliai: paprastas 17, (a) 68, (b) 54, atsitiktinis 17</td>
+<td>16,9; 67,5; 54,5 (54,497); 16,9</td>
+<td>ten pat; shapes/RESULTS_languages.md pateikia 17, 68, 54, 17</td>
+</tr>
+<tr>
+<td>pašalinus (a) dalis pakyla nuo 68 iki 78 % (ribos)</td>
+<td>67,5 -&gt; 77,8</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>ranginė koreliacija 0,93 per 154 langelius</td>
+<td>0,926</td>
+<td>ten pat; <strong>apskaičiuota šiam juodraščiui, viena programa, antrą kartą netikrinta</strong></td>
+</tr>
+<tr>
+<td>didžiausias rėžio viršijimas be Gemma 3 4B: 4 punktai</td>
+<td>4,2</td>
+<td>ten pat; nauja</td>
+</tr>
+<tr>
+<td>8 iš 11 Gemma 3 4B langelių viršija rėžį</td>
+<td>8</td>
+<td>ten pat; nauja</td>
+</tr>
+<tr>
+<td>Gemma 3 4B, ispanų kalba: (a) dalis 34 % prieš, 86 % po (ribos)</td>
+<td>34,0; 85,8</td>
+<td>shapes/runs/langs/gemma3-4b.json</td>
+</tr>
+<tr>
+<td>devyni transformeriai, du būsenų erdvės, trys mišrūs</td>
+<td>–</td>
+<td>shapes/RESULTS_languages.md (87, 18 ir 27 langeliai iš 11)</td>
+</tr>
+<tr>
+<td>skaitvardis ir skaitmenys: 3, 100, 100, atsitiktinis 17</td>
+<td>2,7; 100,0; 100,0; 17,1</td>
+<td>notation/result.json, Qwen1.5B, 72 poros</td>
+</tr>
+<tr>
+<td>keturi iš 14 modelių yra viena šeima</td>
+<td>–</td>
+<td>shapes/RESULTS_languages.md</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Posūkis ir modelių sutapimas (A priedas; 1 lentelės eilutė „Rotation“)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tekste</th>
+<th>Perskaičiuota</th>
+<th>Šaltinis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>septyni kiti mokyti modeliai: sutapimas 0,76–0,85</td>
+<td>0,761–0,850</td>
+<td>perskaičiuota iš one_map/conv_*.npz ir points.npz, kai gylis 0,45; sutampa su one_map/judge.json, plain</td>
+</tr>
+<tr>
+<td>Gemma 3 4B ir 12B: 0,24 ir 0,30</td>
+<td>0,245; 0,296</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>pašalinus penkias didžiausias koordinates: 0,80 ir 0,83</td>
+<td>0,795; 0,829</td>
+<td>ten pat; judge.json, drop</td>
+</tr>
+<tr>
+<td>kiti mokyti modeliai pasikeičia mažiau nei 0,03</td>
+<td>daugiausia 0,027</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>penki nemokyti tinklai: ne toliau kaip 0,02 nuo nulio, abiem būdais; vidurkis 0,00</td>
+<td>nuo −0,016 iki 0,007</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>viena koordinatė turi 82 % Gemma 3 4B dispersijos</td>
+<td>0,818 (443 koordinatė)</td>
+<td>one_map/points.npz; one_map/recheck.md</td>
+</tr>
+<tr>
+<td>posūkio testas su Gemma 28–53 %</td>
+<td>28,3–53,2 (mano 10 padalijimų)</td>
+<td>one_map/RESULTS.md, recheck.md (30–52 su 50 padalijimų)</td>
+</tr>
+<tr>
+<td>pašalinus didžiausią koordinatę – bent 88 %</td>
+<td>89,7–98,8 (mano 10 padalijimų)</td>
+<td>one_map/recheck.md: 88–100</td>
+</tr>
+<tr>
+<td>tarp 13 kitų modelių tas pats</td>
+<td>87,8–100</td>
+<td>one_map/RESULTS.md: 88–100</td>
+</tr>
+<tr>
+<td>13 kitų modelių, devyni išoriniai modeliai, 120 žodžių</td>
+<td>–</td>
+<td>one_map/judge.py, RESULTS.md</td>
+</tr>
+<tr>
+<td>Pythia arti nulio 0 ir 64 žingsniuose, abiem būdais</td>
+<td>nuo −0,002 iki 0,024</td>
+<td>one_map/judge_pythia.json (vienas mokymo paleidimas kiekvienam dydžiui)</td>
+</tr>
+<tr>
+<td>3b paveikslo galutinės reikšmės</td>
+<td>0,70; 0,78; 0,79</td>
+<td>ten pat</td>
+</tr>
+</tbody>
+</table></div>
+<p>Iš anksto neplanuota: one_map/RESULTS.md posūkio analizę vadina žvalgomąja. Sutapimo prognozėse (P4) dar prieš paleidimą „kelios milžiniškos koordinatės“ buvo įvardytos kaip viena iš dviejų galimybių.</p>
+<h2>Suma (3 skyrius; 1 lentelės eilutės „Reliance“ ir „Trace“; 2 paveikslas)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tekste</th>
+<th>Perskaičiuota</th>
+<th>Šaltinis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>61 atsakant į 26 + 45; 71</td>
+<td>–</td>
+<td>drill/which_layers/RESULTS.md (pokalbis)</td>
+</tr>
+<tr>
+<td>teisingas pirmas skaitmuo yra geriausias po įrankio skaitmens: 96 % iš 94 uždavinių</td>
+<td>95,7; n 94</td>
+<td>mech/runs/q7/test_main.npz (ST rest); mech/RESULTS.md</td>
+</tr>
+<tr>
+<td>pakeitus septynias dėmesio galvas teisingas pirmas skaitmuo parašomas 64 % atvejų</td>
+<td>63,8</td>
+<td>ten pat (ST_both top)</td>
+</tr>
+<tr>
+<td>atsitiktiniai septynių galvų rinkiniai: 1 % („beveik niekada“)</td>
+<td>1,38</td>
+<td>mech/runs/q7/test_sets.npz</td>
+</tr>
+<tr>
+<td>Granite 4.0 Micro: 35 % iš 86; galvos 55 %; atsitiktiniai 0</td>
+<td>34,9; n 86; 54,7; 0,23</td>
+<td>mech/runs/granite/*.npz (ten 20 galvų, žr. mech/RESULTS.md)</td>
+</tr>
+<tr>
+<td>atsitiktinio spėjimo lygis apie 13 %</td>
+<td>–</td>
+<td>mech/RESULTS.md</td>
+</tr>
+<tr>
+<td>paprastas testas 0 (atrinkti uždaviniai)</td>
+<td>įrankio skaitmuo pirmoje vietoje 100 % atvejų</td>
+<td>tie patys failai</td>
+</tr>
+<tr>
+<td>149 iš 150, kai užblokuoti 22–25 sluoksniai</td>
+<td>149, pradinis sluoksnis 22</td>
+<td>drill/which_layers/runs/q7_tool.json</td>
+</tr>
+<tr>
+<td>„keturi ankstyvi sluoksniai – beveik niekada“</td>
+<td>daugiausia 2 iš 150 iki 16 sluoksnio</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>150 uždavinių; sluoksniai skaičiuojami nuo 0; 28 sluoksniai</td>
+<td>–</td>
+<td>drill/which_layers/RESULTS.md</td>
+</tr>
+<tr>
+<td>tuščias įrankio atsakymas veikė taip pat (ribos)</td>
+<td>–</td>
+<td>ankstesnio tyrimo žurnalas, kurio šioje saugykloje nėra, kaip ir paper.tex</td>
+</tr>
+<tr>
+<td>tiesinis skaitytuvas tinka ir uždaviniams, kurių modelis neišsprendžia</td>
+<td>–</td>
+<td>know_say_act/stats/exp1b.txt, README.md, kaip ir paper.tex</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Nerasta (5 skyrius; 1 lentelės eilutė „Lithuanian“)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tekste</th>
+<th>Perskaičiuota</th>
+<th>Šaltinis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5 0.5B, lietuvių kalba: paprastas 1, (a) 5, (b) 0, atsitiktinis 1</td>
+<td>0,6; 4,7; 0,4; 0,6</td>
+<td>shapes/runs/langs/qwen2.5-0.5b.json</td>
+</tr>
+<tr>
+<td>paprašytas išverčia 1 %</td>
+<td>0,8</td>
+<td>why_lt/qwen2.5-0.5B.json</td>
+</tr>
+<tr>
+<td>tas pats modelis, ispanų kalba: 25 % prieš, 65 % po</td>
+<td>24,6; 65,0</td>
+<td>shapes/runs/langs/qwen2.5-0.5b.json; second_reader/RESULTS.md 25, 65</td>
+</tr>
+<tr>
+<td>Llama 3.1 8B, lietuvių kalba: paprastas 0, (a) 34, (b) 12, atsitiktinis 0</td>
+<td>0,3; 33,9; 11,7; 0,3</td>
+<td>shapes/runs/langs/llama3.1-8b.json</td>
+</tr>
+<tr>
+<td>paprašytas išverčia 80 %</td>
+<td>80,0</td>
+<td>why_lt/llama3.1-8b.json</td>
+</tr>
+<tr>
+<td>penki modeliai išverčia nuo 1 iki 86 %</td>
+<td>0,8; 16,7; 50,0; 80,0; 85,8</td>
+<td>why_lt/*.json (viena programa)</td>
+</tr>
+<tr>
+<td>dalis tarp lietuviškų kandidatų po pašalinimo auga kartu su ja</td>
+<td>5,0; 12,5; 34,6; 44,9; 49,0</td>
+<td>ten pat</td>
+</tr>
+<tr>
+<td>lietuviškas sakinys: 49 % po pašalinimo</td>
+<td>49,3</td>
+<td>why_lt/llama3.1-8b.context.json</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vienas dalykas, kuris nedera ir yra straipsnyje: prieš pašalinimą (a) dalis lietuvių kalbai modelyje Gemma 3 4B yra 13 % – mažiau nei 34 % modelyje Llama, nors Gemma išverčia daugiau. Tai vėl ta pati didelė koordinatė (ribos, „abi dalys gali nesutapti“).</p>
+<h2>Papildymai versijai su išspręstais pavyzdžiais ir priedu</h2>
+<p>Pagrindiniame tekste dabar pateikiama nedaug išmatuotų skaičių (2 lentelė, 0,93, 82 %, 96 % ir 0,16, pacituotas iš Huh ir kitų); visa kita yra A priede ir jau įtraukta į lenteles aukščiau. Kiti dalykai:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tekste</th>
+<th>Perskaičiuota</th>
+<th>Šaltinis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„apie trečdalį ... apie keturis penktadalius“ (3 skyrius)</td>
+<td>30,9; 78,6</td>
+<td>second_reader/lang_q1.5B.json</td>
+</tr>
+<tr>
+<td>„(a) dalis galioja trečdaliui jų, o paprastas testas po pašalinimo – aštuntadaliui“ (6 skyrius)</td>
+<td>33,9; 11,7</td>
+<td>shapes/runs/langs/llama3.1-8b.json</td>
+</tr>
+<tr>
+<td>„per visus modelius (a) dalis pakyla maždaug dešimčia punktų“ (ribos)</td>
+<td>67,5 -&gt; 77,8</td>
+<td>shapes/runs/langs/*.json</td>
+</tr>
+<tr>
+<td>Priedas: paprastas testas 21 % po 19 sluoksnio; po pašalinimo 72–79 % 5–22 sluoksniuose; (a) dalis 30–43 % 0–2 sluoksniuose</td>
+<td>21,0; 71,7–79,1; 30,3; 34,5; 42,7</td>
+<td>second_reader/lang_q1.5B.json, layers</td>
+</tr>
+<tr>
+<td>Priedas: neteisingos poros „beveik tas pats“</td>
+<td>78 prieš 79</td>
+<td>second_reader/RESULTS.md</td>
+</tr>
+<tr>
+<td>Priedas: antra programa 17 ir 55 %</td>
+<td>–</td>
+<td>langs_check/RESULTS.md</td>
+</tr>
+<tr>
+<td>Priedas: žemėlapis, parinktas pagal sumaišytus žodžius, 2 %</td>
+<td>–</td>
+<td>one_map/RESULTS.md</td>
+</tr>
+<tr>
+<td>Priedas: užblokuoti kiti žodžiai: nė vieno; 255 iš 260; nuokrypis 7–14 %</td>
+<td>0; 255, 260</td>
+<td>drill/which_layers/summary.json, runs/q7_items.json, RESULTS.md</td>
+</tr>
+<tr>
+<td>Priedas: pakeitus galvas įrankio skaitmuo vis dar parašomas 35 % atvejų</td>
+<td>35,1</td>
+<td>mech/runs/q7/test_main.npz</td>
+</tr>
+<tr>
+<td>Priedas: Granite atsitiktiniai rinkiniai mažiau nei 1 %, 20 galvų</td>
+<td>0,23</td>
+<td>mech/runs/granite/test_sets.npz, mech/RESULTS.md</td>
+</tr>
+<tr>
+<td>Priedas: Llama, lietuvių kalba, 12 % ir 49 % pagal sakinį</td>
+<td>11,6; 49,3</td>
+<td>why_lt/llama3.1-8b.context.json</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Sugalvoti skaičiai (iliustracijos, tekste taip ir pažymėtos)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Kur</th>
+<th>Skaičiai</th>
+<th>Patikra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 lentelė</td>
+<td>dog (0; +1), cat (1,5; +1), perro (0,5; −1), gato (2; −1), šuo (3; −1); atstumai 1,5; 2,1; 2,8; 3,6 ir 1,5; 0,5; 2; 3</td>
+<td>Euklido atstumai, apskaičiuota: 1,5; 2,06; 2,83; 3,61</td>
+</tr>
+<tr>
+<td>4 skyrius</td>
+<td>dog (3; 1; 0), cat (−3; 0,9; 0,1), car (3; 0; 1); kosinusai −0,82; 0,90; be pirmos koordinatės 0,99; 0</td>
+<td>apskaičiuota: −0,817; 0,900; 0,994; 0</td>
+</tr>
+<tr>
+<td>5 skyrius</td>
+<td>įverčiai 9, 4, mažiau nei 1</td>
+<td>nereikia</td>
+</tr>
+</tbody>
+</table></div>
+</main></body></html>

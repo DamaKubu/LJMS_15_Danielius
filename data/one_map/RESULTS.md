@@ -1,0 +1,15 @@
+# One map? 14 language models, 120 English words (28 Dec 2026)
+
+Exploratory: no rule was written before the run. The idea is not new (Huh, Cheung, Wang, Isola 2024, arXiv 2405.07987).
+
+**1. Rotation (`run.py`, on saved states at 0.45 depth).** Mean of 60 words off, unit length, span of those 60 words, best orthogonal map on them, tested on the 60 others (chance 1.7 %). Mean over all ordered pairs 90 %; without Gemma 88–100 %; pairs with Gemma 28–53 %; map fitted on shuffled words 2 %. Falcon3-Mamba 7B to Qwen2.5 7B: 98 % (10 splits). Written again with other code for the drawing (`talk28/src/make_onemap.py`), same saved states: 98.7 % over 200 splits. The drawn split has 56 of 60; it was chosen so that the labelled words are among those tested.
+Spanish words of the second model, map learned from English only: Mamba to Qwen 7B 65 %; mean over all pairs 54 %.
+Rank correlation of the similarity tables: mean 0.72 (0.16–0.93).
+
+**2. Counting only (`count_words.py`, `compare.py`).** 33 million words of FineWeb-Edu. Rows of positive log P(a,b)/(P(a)P(b)) against 20 000 words, window 8 each side. Rank correlation with the models' tables: mean 0.47 (0.14–0.53), inside groups 0.47 (shuffles at most 0.20). Rotated onto Mamba: right word 50 %, right group 85 %, shuffled 2 %. The direct table of the 120 words agrees less: 0.28. Dog and cat: 137 times within 8 words, about 29 times chance (27 with the smoothing used in the table).
+
+**Limits.** One word list, one depth, one text sample. All models learned from similar text. Second reader: `recheck.md`, all numbers confirmed. Gemma: one coordinate (443) holds 82 % of the variance; without it 88–100 %, so its geometry is not different. States are made unit length again after projection on the span of the fit words; without this step claims give 88 / 54 / 41 % instead of 98 / 65 / 50 %. Spelling + frequency + length + group labels alone give 73 % for Mamba→Qwen-type matching, so 1/60 is a weak baseline; the Spanish test is the stricter one.
+
+**3. Does it hold up? (`converge.py`, `pythia.py`, 28 Dec, predictions written before.)** Agreement = rank correlation of the 120-word cosine table with 9 fixed models of other makers, depth 0.45. Untrained 0.00 (5 models). Qwen2.5 0.5 / 1.5 / 3 / 7 / 14B: 0.76 / 0.77 / 0.79 / 0.82 / 0.83 (gain 0.06–0.09 over resampled words; 0.77 → 0.81 with equal weight for coordinates). Loss against agreement, 9 models: -0.73 (-0.42 to -0.92 by measure). Pythia at steps 0 / 64 / 512 / 1000 / 10 000 / 143 000: 70M 0.00 0.00 0.42 0.59 0.67 0.70; 410M 0.02 0.02 0.37 0.62 0.72 0.78; 1.4B 0.01 0.01 0.44 0.64 0.74 0.79. One run, English words, similar training text; no images.
+
+**4. Rosetta neurons (`rosetta.py`; idea: Dravid et al. 2023).** 20 000 random neurons of Qwen2.5 1.5B / 7B, best partner in Llama 3.1 8B chosen on half of 60 texts, tested on the other half: 2.8 / 3.0 % above 0.5; 0 % when Llama's neurons are randomly rotated in groups of 512; 0 % with shifted text. Mostly word detectors in the first layers. Llama and the 7B in 4 bits. Says nothing for or against superposition.

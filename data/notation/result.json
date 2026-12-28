@@ -1,0 +1,82 @@
+{
+ "Qwen0.5B|number word / digits": {
+  "before": 0.2,
+  "after": 96.2,
+  "random": 8.3,
+  "shuffled pairs": 0.2,
+  "other only before": 99.9,
+  "other only after": 100.0,
+  "pairs": 72,
+  "chance": 1.4
+ },
+ "Qwen0.5B|chemical name / formula": {
+  "before": 21.5,
+  "after": 51.6,
+  "random": 23.2,
+  "shuffled pairs": 21.6,
+  "other only before": 84.6,
+  "other only after": 86.1,
+  "pairs": 36,
+  "chance": 2.9
+ },
+ "Qwen0.5B|digits / Roman": {
+  "before": 0.0,
+  "after": 30.0,
+  "random": 0.5,
+  "shuffled pairs": 0.0,
+  "other only before": 77.2,
+  "other only after": 86.0,
+  "pairs": 39,
+  "chance": 2.6
+ },
+ "Qwen0.5B|word / short sign": {
+  "before": 42.7,
+  "after": 71.3,
+  "random": 45.2,
+  "shuffled pairs": 45.2,
+  "other only before": 94.8,
+  "other only after": 95.2,
+  "pairs": 34,
+  "chance": 3.0
+ },
+ "Qwen1.5B|number word / digits": {
+  "before": 2.7,
+  "after": 100.0,
+  "random": 17.1,
+  "shuffled pairs": 3.0,
+  "other only before": 100.0,
+  "other only after": 100.0,
+  "pairs": 72,
+  "chance": 1.4
+ },
+ "Qwen1.5B|chemical name / formula": {
+  "before": 35.9,
+  "after": 70.1,
+  "random": 38.8,
+  "shuffled pairs": 36.9,
+  "other only before": 92.1,
+  "other only after": 91.7,
+  "pairs": 36,
+  "chance": 2.9
+ },
+ "Qwen1.5B|digits / Roman": {
+  "before": 0.1,
+  "after": 58.4,
+  "random": 1.4,
+  "shuffled pairs": 0.0,
+  "other only before": 90.8,
+  "other only after": 93.3,
+  "pairs": 39,
+  "chance": 2.6
+ },
+ "Qwen1.5B|word / short sign": {
+  "before": 38.4,
+  "after": 70.1,
+  "random": 40.4,
+  "shuffled pairs": 40.8,
+  "other only before": 97.1,
+  "other only after": 97.0,
+  "pairs": 34,
+  "chance": 3.0
+ }
+}

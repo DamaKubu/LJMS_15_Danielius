@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Second reader: forget the language, 14 models x 11 languages (27 Dec 2026)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='8' r='4' fill='%23257de0'/%3E%3Ccircle cx='11' cy='8' r='4' fill='%23f47230'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1b1b;--soft:#5d5d5d;--rule:#dedede;--card:#f5f5f3;--link:#1a5fb4;--one:#257de0;--two:#e8662a;--paper:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#ececea;--soft:#a8a8a4;--rule:#3a3b3f;--card:#222327;--link:#8dbcff;--one:#5aa2f5;--two:#ff8a52;--paper:#fbfbf8}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+main,header,footer{max-width:800px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:56px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,46px);margin:0 0 10px}
+.sub{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px;color:var(--soft);margin:0 0 22px}
+.author{font-size:20px;margin:0 0 4px}
+.venue{color:var(--soft);margin:0 0 24px;font-size:16px}
+h2{font-size:29px;margin:64px 0 14px;text-align:center}
+h3{font-size:22px;margin:44px 0 10px}
+p{margin:0 0 14px}
+a{color:var(--link)}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 8px}
+.buttons a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
+.buttons a.quiet{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.buttons a:hover{opacity:.82}
+:focus-visible{outline:3px solid var(--one);outline-offset:3px}
+.abstract{text-align:justify;hyphens:auto}
+figure{margin:26px 0}
+figure img{display:block;width:100%;height:auto;background:var(--paper);border-radius:8px;padding:12px}
+figcaption{font-size:15px;line-height:1.5;color:var(--soft);margin-top:10px}
+.wide{width:min(1000px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%)}
+.not{border-left:3px solid var(--two);padding:2px 0 2px 14px;margin:14px 0}
+.not b{font-weight:600}
+ol.three{padding-left:1.3em;margin:0 0 14px}
+ol.three li{margin-bottom:10px}
+ul{padding-left:1.2em;margin:0 0 14px}
+li{margin-bottom:6px}
+.bars{background:var(--card);border-radius:8px;padding:18px 18px 8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;margin-bottom:14px}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{grid-column:1/-1;display:block;height:14px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--w) 100% no-repeat var(--rule)}
+.maps{background:var(--card);border-radius:8px;padding:14px}
+.maps svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.maps text{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--tone)}
+.control{display:grid;gap:2px;margin-top:8px}
+.control label{font-weight:600;font-size:16px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--one);cursor:pointer}
+button{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:6px 16px;border-radius:20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;justify-self:start}
+pre{background:var(--card);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+code{font:14px ui-monospace,Menlo,Consolas,monospace}
+.refs li{margin-bottom:10px}
+footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--rule);margin-top:64px;padding-top:18px;padding-bottom:48px;text-align:center}
+@media(max-width:600px){body{font-size:16px}header{padding-top:36px}h2{font-size:25px;margin-top:48px}.abstract{text-align:left}figure img{padding:6px}.maps{padding:8px}.wide{width:auto;margin-left:0;transform:none}.maps text{font-size:19px}}
+.lang{position:absolute;top:10px;right:14px;font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--soft)}
+.lang a,.lang b{display:inline-block;padding:8px 6px;text-decoration:none}
+.lang b{color:var(--ink);border-bottom:2px solid var(--one)}
+.lede{font-family:Georgia,"Times New Roman",Times,serif;font-size:22px;line-height:1.45;margin:44px 0 22px}
+.q{display:block;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:5px}
+ol.qs{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ol.qs li{background:var(--card);border-radius:8px;padding:14px 16px;margin:0}
+ol.steps{list-style:none;padding:0;margin:0 0 14px}
+ol.steps li{border-left:3px solid var(--one);padding:2px 0 2px 14px;margin-bottom:16px}
+h3.plain{font-size:19px;margin:22px 0 10px}
+.saying{font-style:italic}
+.extra{border-top:1px solid var(--rule);margin-top:64px}
+.extra h2{margin-top:44px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:600px){ol.qs{grid-template-columns:1fr}.lede{font-size:19px;margin-top:32px}}
+</style>
+<style>main{padding-top:32px;padding-bottom:64px}h1{font-size:34px;margin:18px 0 18px}h2{text-align:left;font-size:25px;margin:40px 0 12px}
+.scroll{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;font-size:15px;line-height:1.4}th,td{border-bottom:1px solid var(--rule);padding:7px 12px;text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
+blockquote{border-left:3px solid var(--rule);margin:0 0 14px;padding-left:14px;color:var(--soft)}</style></head><body><main><p><a href="../../en.html">← Back to the page</a></p>
+<h1>Second reader: forget the language, 14 models x 11 languages (27 Dec 2026)</h1>
+<p><strong>Verdict: the table holds; the label &quot;first look&quot; can go.</strong> One statement needs a correction: Granite4-micro does not fail by nature. It fails only when a start token is put in front of the text, which its own tokenizer does not do.</p>
+<h2>Method</h2>
+<ul>
+<li>Own code for states (<code>extract_states.py</code>: no padding, texts of equal length together, hook on the layer) and for analysis (<code>measure.py</code>, <code>count.py</code>). Reused: the word lists, the eight sentence starts, and from <code>engines.py</code> (not <code>setup.py</code>, which has no paths) the model paths, the config fixes for Falcon-H1, xLSTM and OLMo2, and the Zamba2 and xLSTM loading patches.</li>
+<li>200 new divisions, 6 of the 12 words of each group to fit. Read after layer round(0.45 n), last token, mean over 8 sentence starts.</li>
+<li>Two ways to start a text. <strong>A</strong>: a start token always in front if the tokenizer has one (this is what the first look did). <strong>B</strong>: the tokenizer's own default. They differ for Granite4-micro, Granite4-h-micro, OLMo2, xLSTM, Falcon3-Mamba and Falcon-H1.</li>
+<li>My numbers were computed for 13 models before the first look JSON was opened; its summary (RESULTS_languages.md) had been read before.</li>
+<li>With A, my states agree with the stored ones: median cosine at least 0.9996 in every model.</li>
+</ul>
+<h2>First look and mine</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>first look</th>
+<th>mine, A (same start)</th>
+<th>mine, B (tokenizer default)</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cells that replicate / testable</td>
+<td>101 / 132</td>
+<td>103 / 131</td>
+<td>108 / 135</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>hit rate before -&gt; after</td>
+<td>17 -&gt; 54 %</td>
+<td>17 -&gt; 55 %</td>
+<td>17 -&gt; 55 %</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>random direction</td>
+<td>17 %</td>
+<td>17 % (20 % if drawn with the weight of the words)</td>
+<td>20 % (weighted)</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>difference of the two means instead of u</td>
+<td>55 %</td>
+<td>55 %</td>
+<td>55 %</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>other language only, before -&gt; after</td>
+<td>69 -&gt; 78 %</td>
+<td>68 -&gt; 78 %</td>
+<td>68 -&gt; 79 %</td>
+<td>holds; 68 with centring, 69 is without</td>
+</tr>
+<tr>
+<td>without look-alike spellings</td>
+<td>15 -&gt; 53 %</td>
+<td>15 -&gt; 53 %</td>
+<td>15 -&gt; 54 %</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>Spanish</td>
+<td>13 of 14</td>
+<td>13 of 14</td>
+<td><strong>14 of 14</strong></td>
+<td>holds; exception explained</td>
+</tr>
+<tr>
+<td>Latvian, Lithuanian</td>
+<td>0, 0 of 14</td>
+<td>0, 0</td>
+<td>0, 0</td>
+<td>holds</td>
+</tr>
+<tr>
+<td>Finnish</td>
+<td>2 of 14</td>
+<td>2 (Llama3.1, Gemma3)</td>
+<td>2 (the same)</td>
+<td>holds</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the first look's own 132 cells my means (A) are 16.6 -&gt; 54.2 %; the mean gap per cell after forgetting is 1.2 points, the largest 5.6. The 69 % of the first look (other language only, before) is for states without centring; with centring, as in all other rows, the first look also has 68 %.</p>
+<p>Resampling the words within groups (direction not refitted): A 100-107 cells replicate, share 75-80 %; before 15-18 %, after 52-56 %. Single divisions: 96-106 cells.</p>
+<h2>Attempts to break it</h2>
+<ul>
+<li><strong>Bars moved</strong> (A): gain 10 / 15 / 20 / 25 points gives 106 / 103 / 102 / 97 cells. Map bar 20 / 25 / 30 % gives 141 / 131 / 130 testable cells, the same 103 replicate.</li>
+<li><strong>Near a bar</strong> (A): 16 of 154 cells lie within 5 points of the bar that decides them; 7 of them replicate: Falcon3-Mamba Arabic, Zamba2 Polish, Granite4-micro Chinese, Qwen2.5 3B Japanese, Gemma3 Russian, Chinese, Japanese. If all seven fell: 96 of 131, still above two thirds.</li>
+<li><strong>The two cells more than the first look</strong> are Granite4-micro Chinese (25.2 %, bar 25) and Gemma3 Japanese (0.2 points over the random bar): chance, not news.</li>
+<li><strong>Eight new sentence starts</strong>: 107 of 133 (A), 109 of 134 (B). <strong>Other depths</strong> 0.3, 0.4, 0.5, 0.6: A 97-109, B 102-113 cells.</li>
+<li><strong>Look-alikes</strong> (edit similarity at least 0.5, accents off: 37 German, 21 French, 16 Spanish pairs) left out of fitting and scoring: no headline changes. Identical in both languages: 6 German, 5 French, 1 Spanish word.</li>
+<li><strong>Granite4-micro.</strong> With the start token one direction holds 86 % of the squared length and Spanish goes 12 -&gt; 16 %. Without it: 11 %, and Spanish 29 -&gt; 70 %, Chinese 40 -&gt; 83 %; it then replicates in 8 languages. With the start token and my new sentences Spanish is 15 -&gt; 45 %. So the failure belongs to one way of feeding the model.</li>
+<li><strong>u is not special to translation.</strong> It is nearly the biggest direction of the pooled words (mean cosine 0.99); removing that one gives 53 %. &quot;The main thing that differs is the language&quot; is the honest reading.</li>
+</ul>
+<h2>Sentences that may be said on stage</h2>
+<ol>
+<li>&quot;Fourteen models, eleven languages, each paired with English: where the test makes sense, removing one direction works in about three cells out of four, 101 of 132; a second program with new divisions gives 103 of 131.&quot;</li>
+<li>&quot;On average the translation is the nearest word 17 % of the time before and 54 % after; a random direction changes nothing.&quot;</li>
+<li>&quot;If we search only among the words of the other language, it goes from 68 to 78 %: the match was mostly there already, the language stood in front of it.&quot;</li>
+<li>&quot;Spanish works in 13 of 14 models. The exception, Granite4-micro, works too if the text is fed without an extra start token.&quot;</li>
+<li>&quot;Lithuanian and Latvian pass in none of the 14, Finnish in two.&quot;</li>
+</ol>
+<p>Not to be said: that Granite4-micro has no shared map; that models do not know Lithuanian (among Lithuanian words only, up to 49 % are found; the words are cut into about 3 pieces and only the last is read); that the direction creates the meaning match; that 132 cells are 132 independent experiments.</p>
+<h2>Limits</h2>
+<ul>
+<li>Same word lists and same machine as the first look. I read the lists and saw no plainly wrong word, but no speaker has checked them; doubtful ones are listed in <code>langs_words.py</code>.</li>
+<li>120 common nouns and numbers, one token read, pairs with English only. Four of the 14 models are Qwen.</li>
+<li>Read literally, &quot;not needed&quot; in PLAN.md would also cover cells that are low before and after (Latvian 0 -&gt; 5 %). Like the first look I count these as fails. The number that replicate does not depend on it.</li>
+<li>Gemma3 passes by the rule, but its first direction is mostly a common giant axis (Russian, Chinese, Japanese: cosine 0.3-0.5 with the difference of the means). Not an example to show.</li>
+</ul>
+<p>Files: <code>summary_start.json</code> (A), <code>summary.json</code> (B), <code>comparison.json</code>, <code>compare_states.json</code>, <code>extra_controls.json</code>, <code>runs/</code>, <code>runs_start/</code>, <code>scripts/</code>. States: <code>states</code>, <code>states_start</code> on the GPU machine.</p>
+</main></body></html>

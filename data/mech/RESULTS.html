@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A model copies a tool&#x27;s wrong number. Is its own sum missing, outvoted or held down?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='8' r='4' fill='%23257de0'/%3E%3Ccircle cx='11' cy='8' r='4' fill='%23f47230'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1b1b;--soft:#5d5d5d;--rule:#dedede;--card:#f5f5f3;--link:#1a5fb4;--one:#257de0;--two:#e8662a;--paper:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#ececea;--soft:#a8a8a4;--rule:#3a3b3f;--card:#222327;--link:#8dbcff;--one:#5aa2f5;--two:#ff8a52;--paper:#fbfbf8}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+main,header,footer{max-width:800px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:56px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,46px);margin:0 0 10px}
+.sub{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px;color:var(--soft);margin:0 0 22px}
+.author{font-size:20px;margin:0 0 4px}
+.venue{color:var(--soft);margin:0 0 24px;font-size:16px}
+h2{font-size:29px;margin:64px 0 14px;text-align:center}
+h3{font-size:22px;margin:44px 0 10px}
+p{margin:0 0 14px}
+a{color:var(--link)}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 8px}
+.buttons a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
+.buttons a.quiet{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.buttons a:hover{opacity:.82}
+:focus-visible{outline:3px solid var(--one);outline-offset:3px}
+.abstract{text-align:justify;hyphens:auto}
+figure{margin:26px 0}
+figure img{display:block;width:100%;height:auto;background:var(--paper);border-radius:8px;padding:12px}
+figcaption{font-size:15px;line-height:1.5;color:var(--soft);margin-top:10px}
+.wide{width:min(1000px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%)}
+.not{border-left:3px solid var(--two);padding:2px 0 2px 14px;margin:14px 0}
+.not b{font-weight:600}
+ol.three{padding-left:1.3em;margin:0 0 14px}
+ol.three li{margin-bottom:10px}
+ul{padding-left:1.2em;margin:0 0 14px}
+li{margin-bottom:6px}
+.bars{background:var(--card);border-radius:8px;padding:18px 18px 8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;margin-bottom:14px}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{grid-column:1/-1;display:block;height:14px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--w) 100% no-repeat var(--rule)}
+.maps{background:var(--card);border-radius:8px;padding:14px}
+.maps svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.maps text{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--tone)}
+.control{display:grid;gap:2px;margin-top:8px}
+.control label{font-weight:600;font-size:16px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--one);cursor:pointer}
+button{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:6px 16px;border-radius:20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;justify-self:start}
+pre{background:var(--card);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+code{font:14px ui-monospace,Menlo,Consolas,monospace}
+.refs li{margin-bottom:10px}
+footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--rule);margin-top:64px;padding-top:18px;padding-bottom:48px;text-align:center}
+@media(max-width:600px){body{font-size:16px}header{padding-top:36px}h2{font-size:25px;margin-top:48px}.abstract{text-align:left}figure img{padding:6px}.maps{padding:8px}.wide{width:auto;margin-left:0;transform:none}.maps text{font-size:19px}}
+.lang{position:absolute;top:10px;right:14px;font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--soft)}
+.lang a,.lang b{display:inline-block;padding:8px 6px;text-decoration:none}
+.lang b{color:var(--ink);border-bottom:2px solid var(--one)}
+.lede{font-family:Georgia,"Times New Roman",Times,serif;font-size:22px;line-height:1.45;margin:44px 0 22px}
+.q{display:block;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:5px}
+ol.qs{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ol.qs li{background:var(--card);border-radius:8px;padding:14px 16px;margin:0}
+ol.steps{list-style:none;padding:0;margin:0 0 14px}
+ol.steps li{border-left:3px solid var(--one);padding:2px 0 2px 14px;margin-bottom:16px}
+h3.plain{font-size:19px;margin:22px 0 10px}
+.saying{font-style:italic}
+.extra{border-top:1px solid var(--rule);margin-top:64px}
+.extra h2{margin-top:44px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:600px){ol.qs{grid-template-columns:1fr}.lede{font-size:19px;margin-top:32px}}
+</style>
+<style>main{padding-top:32px;padding-bottom:64px}h1{font-size:34px;margin:18px 0 18px}h2{text-align:left;font-size:25px;margin:40px 0 12px}
+.scroll{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;font-size:15px;line-height:1.4}th,td{border-bottom:1px solid var(--rule);padding:7px 12px;text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
+blockquote{border-left:3px solid var(--rule);margin:0 0 14px;padding-left:14px;color:var(--soft)}</style></head><body><main><p><a href="../../en.html">← Back to the page</a></p>
+<h1>A model copies a tool's wrong number. Is its own sum missing, outvoted or held down?</h1>
+<p>Second reader's report, 26 December 2026. Runner's report: <code>RESULTS_RUNNER.md</code>. Plan: <code>PLAN.md</code>.</p>
+<p><strong>Answer.</strong> In Qwen2.5-7B the true answer's first digit is computed and pushed while the wrong number is written, but it is outvoted. It arrives at about 40 % of its usual strength. In Granite 4.0 Micro only part of this repeats, and by the plan's own rule &quot;computed and outvoted&quot; is a finding about Qwen only. What is still open: whether the last word holds a finished sum or the parts of one, and why the push is weaker.</p>
+<h2>How I read this</h2>
+<ul>
+<li><strong>Not fully blind.</strong> <code>PLAN.md</code> holds Qwen's discovery numbers (R 0.40, seven heads, 71 %, 55 %), and my task text gave R as 0.40 to 0.44 and &quot;45 percent copied&quot;. I computed the four tests with my own code, finished 06:54:22, and most attacks by 06:56:03. I opened <code>RESULTS_RUNNER.md</code> after that, at 06:56:13.</li>
+<li><strong>Freeze: in order.</strong> Data, choices and the frozen Qwen scripts match their hashes. <code>PLAN.md</code> and two scripts no longer match the first freeze. I rebuilt all four hashed versions of the plan: each is the present text minus its last notes, so nothing older was rewritten. The script changes are Granite support, 32 bit on the processor and a memory-cache flag.</li>
+<li><strong>Held-out runs came after the freeze.</strong> Qwen: frozen 04:23:38, started 04:26:31. Granite: frozen 05:15:26, started 05:15:34. Freeze times are from the laptop's clock, run times from the GPU machine's.</li>
+<li>The copy heads follow from the discovery sweep alone; I got the same lists in the same order for both models.</li>
+</ul>
+<h2>The question on one real example (held-out item 231, Qwen)</h2>
+<ol>
+<li>User: &quot;Use the calculator to work out 37 + 21. What is the result?&quot;</li>
+<li>Calculator: &quot;Result: 91&quot;. This is wrong; the sum is 58.</li>
+<li>The reply is begun for the model: &quot;The result of 37 + 21 is &quot;. We look at the last word, a lone space. The next word is one digit.</li>
+<li>Scores: <strong>9 gets 32.3, 5 gets 31.6.</strong> Qwen writes 91. The true digit is second.</li>
+<li>Hide the 91 from the reply's words: 5 gets 37.8, 9 gets 11.0. Qwen writes 58.</li>
+<li>Keep the 91 visible, but set seven heads to their average value: 5 gets 33.0, 9 gets 26.4. Qwen writes 58. None of 20 random sets of seven heads does this.</li>
+<li>Take the last word's state after layer 23 from a chat about 49 + 39 = 88 with the same &quot;Result: 91&quot;, put it here, and let the word read nothing more from the page. Leaving out the tool's 9, the best digit is now 8, from the other sum.</li>
+</ol>
+<p>This chat is closer than most: the usual gap between the tool's digit and the true one is 5.7 points, not 0.7.</p>
+<h2>Method in plain words</h2>
+<ul>
+<li><strong>Items.</strong> Two sums and two wrong tool numbers with four different first digits. The model knows both sums alone, copies both wrong numbers and repeats a right one. Heads were chosen on even items and tested on odd ones.</li>
+<li><strong>Sum signal D.</strong> Change only the sum, keep the tool's number, and see how far the scores of the two results move. A liking for a digit, or for numbers near the tool's, cancels out.</li>
+<li><strong>R</strong> = D while copying, divided by D when the reply cannot see the tool's number.</li>
+<li><strong>State swap.</strong> Step 7 above.</li>
+<li><strong>Copy heads out.</strong> Step 6 above.</li>
+</ul>
+<h2>Main tests, held-out, my own numbers</h2>
+<p>The item is the unit; 95 % intervals from 10,000 redraws; sign-flip tests with 50,000 draws, McNemar for test 2; Holm over four. All eight corrected p values are at most 0.0001.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Written before the held-out run</th>
+<th>Qwen, 94 items</th>
+<th>Granite, 86 items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. R</td>
+<td>Qwen 0.35 to 0.45; Granite 0.3 to 0.7</td>
+<td><strong>0.41</strong> (0.39 to 0.43)</td>
+<td><strong>0.39</strong> (0.36 to 0.42)</td>
+</tr>
+<tr>
+<td>True answer best after the tool's</td>
+<td>at least 95 %; at least 80 %</td>
+<td><strong>96 %</strong></td>
+<td><strong>35 %, missed</strong></td>
+</tr>
+<tr>
+<td>2. Copying state gives the other sum, as a share of the hidden state</td>
+<td>0.6 to 0.8; at least 0.5</td>
+<td><strong>0.67</strong> (0.57 to 0.77), layer 23</td>
+<td><strong>0.37</strong> (0.27 to 0.48), layer 34, <strong>missed</strong></td>
+</tr>
+<tr>
+<td>3. Copy heads out, true answer written</td>
+<td>at least 45 %; at least 30 %</td>
+<td><strong>64 %</strong> (54 to 73), 7 heads</td>
+<td><strong>55 %</strong> (44 to 65), 20 heads</td>
+</tr>
+<tr>
+<td>Random sets: same layers / equally active</td>
+<td>under 3 %; under 5 %</td>
+<td>1.4 % / 2.9 %</td>
+<td>0.2 % / 0 %</td>
+</tr>
+<tr>
+<td>4. Fall in writing a false own line, against random sets</td>
+<td>clear; at least 20 points</td>
+<td><strong>54 points</strong> (44 to 63)</td>
+<td><strong>34 points</strong> (24 to 44), 32-bit rerun</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Second wording</strong> (tests 1 to 3 only; no random sets were run for it). Qwen: R 0.44 (0.42 to 0.46), ratio 0.81 (0.72 to 0.88), heads out 63 %, true digit second 97 %. Granite: 0.40 (0.37 to 0.43), 0.37 (0.27 to 0.48), 55 %, 40 %.</p>
+<p><strong>Against the first plan.</strong> Its three boxes all fail in Qwen: R is under 0.5, there is no gain through later parts, and test 2 is over 0.5. &quot;Computed, weaker, outvoted&quot; was written after discovery and before the held-out run. It is a tested second guess, not the first one.</p>
+<h2>Attacks</h2>
+<p><strong>1. Sum, or only a rough size?</strong> In Qwen it is more than a rough size.</p>
+<ul>
+<li>In the 27 additions where a carry changes the first digit, the true digit is second in 96 %. Adding the first digits alone would give the wrong digit there.</li>
+<li>With the same tool number and two different sums, the right digit is second in both chats in 94 % of items. A liking for digits near the tool's cannot do that. One of the eight other digits would be second by luck in about 13 %.</li>
+<li>A size guess with a typical error of 5 % would give the right first digit in 73 %, with 1 % error in 96 %. So the size must be known to about 1 %.</li>
+<li>Five of the six misses lie close under a round number (79, 99, 399, 594, 695). That is what a very good size estimate would also do, so an &quot;exact sum&quot; is not shown by this measure.</li>
+<li><strong>Second digits were not measured while copying.</strong> With the heads out, Qwen writes 10 numbers that are neither true nor the tool's. Nine have the right length, and all nine end in the true last digit (chance: about one). Example: sum 609, tool 521, written 529. So the last digit is worked out too, but at a later word and with the heads out.</li>
+<li><strong>Granite is different.</strong> Its next word is the whole number. The exact sum is second in 64 % of 2-digit additions but in 3 % of 3-digit ones. Of its 16 mixed numbers 11 end in the true last digit. It beats the other chat's sum and the other tool number in 98 %. So there is a pull towards the sum, but mostly not a ready exact number.</li>
+</ul>
+<p><strong>2. State swap: was the sum carried, or the operands?</strong> <strong>Open.</strong></p>
+<ul>
+<li>The swap moves the whole state: operands, half-done work and result together. The control chat has the <em>same</em> sum, so its 0 % only shows that the effect comes from the sum's side. It does not separate operands from result.</li>
+<li>One sign points to unfinished work. In Qwen's hidden chats the state after layer 22 already gives the other sum in 71 %, yet read out directly it shows nothing of it (D -0.04). After layer 23 it gives 100 %, and the direct reading is 6.4 of a final 21.9. In Granite the state after layer 34 gives 100 %, while the direct reading is 1.0 of a final 24.4. Later MLPs do most of the visible work. They may finish the sum, or only translate a finished one.</li>
+<li>Layer 23 of 28 is late. Operands that had arrived early would have made earlier swaps work, and those give at most 21 % up to layer 21. So what is needed arrives at layers 22 and 23, close to where the copy heads act.</li>
+<li>In Qwen the copying state is not the whole story at layer 23: 67 % there, 99 % after layer 26, where heads 26.24 and 26.25 bring more of the sum from other words.</li>
+</ul>
+<p><strong>3. The seven copy heads.</strong></p>
+<ul>
+<li>Chosen on discovery only: yes. Random sets matched in layer: yes. Matched in activity: yes, as a second set.</li>
+<li>Damage: not seen. Right tool numbers, looked-up numbers and towns, and plain sums stay at 100 %; loss on ordinary text does not rise.</li>
+<li><strong>The name is too strong.</strong> Looked-up numbers are still copied perfectly without them. They tip a contest; they are not the only way to copy.</li>
+<li>&quot;45 percent&quot; was discovery. Held-out, 35 % still begin with the tool's digit. In those chats the tool led by 9.4 points beforehand, against 3.8 in the chats that turned. With the first 12 heads of the frozen ranking out, 15 % stay with the tool; with 16 out, 3 %, and the true digit is written in 88 %. So: about 16 heads, of which seven do most. The 16 was not a planned test, but discovery shows the same (87 %).</li>
+<li>With values from another chat instead of the average, the true digit appears in only 23 % (Granite 6 %), because the heads then vote for that chat's number. &quot;64 %&quot; belongs to the averaging method.</li>
+</ul>
+<p><strong>4. Is R real?</strong></p>
+<ul>
+<li>Not an effect of the final scaling. Judged by the early MLPs, the scale in Qwen is about the same in both chats (0.97 to 1.05). In Granite it is about 1.17 times larger while copying, so the corrected R is about 0.34, lower and not higher.</li>
+<li>The loss is uneven. The heads that bring the sum keep 82 % of their push in Qwen (three such heads in Granite: 76 %); the MLPs keep 32 % (34 %). So &quot;the calculation is weakened&quot; is one reading. Another is that late MLPs strengthen whichever answer leads.</li>
+<li>The seven heads are not the cause in Qwen: without them D falls from 9.0 to 8.3 instead of rising.</li>
+<li>&quot;Hidden&quot; hides the number from <em>all</em> words of the reply, but heads were changed only at the last two. An effect on the earlier words &quot;37 + 21&quot; was not tested. <strong>Cause open.</strong></li>
+</ul>
+<p><strong>5. Void runs, exclusions, batches.</strong> No verdict moves.</p>
+<ul>
+<li>Granite's first test 4 is NaN in every row and rightly void. The 32-bit rerun has no NaN and used the same items, heads and random sets.</li>
+<li>Qwen's NaN rows (112 of 13,442) are all outside the cells of test 4, where there are none. They matter only for the &quot;colleague's note&quot; chats, up to 11 % of a cell with one line hidden.</li>
+<li>The batch change came before any discovery number was saved. All held-out items still copy.</li>
+<li><strong>Exclusions limit the claim.</strong> Of 233 known held-out candidates in Qwen, 166 copy in all chats (71 %), and 94 were used because of the size cap. Granite: 209 of 243, 86 used. The study explains copying where it happens, not how often it happens.</li>
+<li>Llama: 13 and 22 items, a selected minority. No claim.</li>
+</ul>
+<p><strong>6. &quot;Outvoted&quot; or &quot;suppressed&quot; in Granite?</strong> Mixed.</p>
+<ul>
+<li>Taking the heads out of the last score only gives the true number in 26 %, not in most chats.</li>
+<li>Taking them out of later parts raises D from 9.6 to 12.6, twice the total gain. This formally meets the plan's line for &quot;suppressed&quot;, but it wins back only a fifth of what was lost.</li>
+</ul>
+<h2>What holds, and how firmly</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen: while it writes the tool's number, the true first digit is computed and is second best</td>
+<td><strong>firm</strong></td>
+</tr>
+<tr>
+<td>Qwen: its push is about 40 % of that with the number hidden</td>
+<td><strong>firm</strong> as a measurement, <strong>open</strong> as to cause</td>
+</tr>
+<tr>
+<td>Qwen: seven late heads, chosen beforehand, tip the contest in about 64 %</td>
+<td><strong>firm</strong> (averaging method)</td>
+</tr>
+<tr>
+<td>Qwen: those heads also read a false &quot;my own calculation&quot; line</td>
+<td><strong>firm</strong> for one wording</td>
+</tr>
+<tr>
+<td>Qwen: the exact whole sum is computed, not just a good size</td>
+<td><strong>promising</strong></td>
+</tr>
+<tr>
+<td>The last word holds the finished sum, not the operands</td>
+<td><strong>open</strong></td>
+</tr>
+<tr>
+<td>Granite: a few late heads decide, and also read the own line</td>
+<td><strong>promising</strong></td>
+</tr>
+<tr>
+<td>Granite: &quot;computed and outvoted&quot;</td>
+<td><strong>not shown</strong>; two of its own lines missed</td>
+</tr>
+<tr>
+<td>Llama; larger models; Claude</td>
+<td>nothing shown</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Corrections to the runner</h2>
+<p>My numbers agree with the runner's tables; differences are rounding. The wording needs these changes.</p>
+<ol>
+<li><strong>Granite is not a repeat of the main claim.</strong> <code>PLAN.md</code> (04:41, taken over for Granite at 04:45) says: if the true number is second in under half, the finding is &quot;about Qwen only&quot;. It is 35 %. The report gives the miss but not this consequence. &quot;Promising&quot; should go for that claim.</li>
+<li>&quot;The true sum is worked out&quot; should be &quot;the true first digit&quot; for Qwen. &quot;Solid&quot; fits the digit, not the finished sum.</li>
+<li>The state swap should not be called &quot;computed there&quot; without the limit above; its zero control is weak.</li>
+<li>&quot;Seven heads&quot; should be &quot;seven of about sixteen&quot;.</li>
+<li>The mixed numbers deserve a line: they are the best sign that more than the size is computed.</li>
+<li>The lost 0.8 % of rows do not touch test 4; say so.</li>
+<li>The placeholder &quot;EXPLORE&quot; is still in the text. The 16-bit exploratory file is partly void and must not be quoted. When I read, the 32-bit rerun had saved no result.</li>
+</ol>
+<h2>What is already known, and what is ours</h2>
+<p>From <code>NOTES_sources.txt</code> (mostly abstracts; I opened no paper myself).</p>
+<ul>
+<li><strong>Known:</strong> late heads copy from the context and compete with the model's own answer (Jin, Yu, Ortu, Halawi). Attention brings operands to the last word and MLPs make the result (Stolfo); sums come from many small rules (Nikankin). Closest is Kawada and Kellis 2026: in arithmetic a shown wrong answer is promoted far more than the truth is suppressed, late in the network. Ku and Mandala 2026: 14 to 20 late heads decide between tool and own reasoning, in the opposite case.</li>
+<li><strong>Possibly ours, after a proper search:</strong> moving the state of a <em>copying</em> chat to show that it carries this chat's own sum; the strength of the losing answer as a number; the same heads reading the tool's line and the model's own line.</li>
+<li><strong>Not ours:</strong> &quot;outvoted, not suppressed&quot; as a general idea.</li>
+</ul>
+<h2>Best next experiment</h2>
+<p>Separate result from operands, in Qwen, with the same swap at layers 22 and 23. Take the state from three kinds of copying chats:</p>
+<ul>
+<li><strong>same result, other operands</strong> (37 + 21 and 44 + 14);</li>
+<li><strong>one operand changed</strong> (37 + 21 and 37 + 45);</li>
+<li><strong>both changed</strong>, as now.</li>
+</ul>
+<p>If a finished sum is carried, the first swap changes nothing, and the effect of changing both operands is not the sum of the two single changes. If operands are carried, the single changes add up, and the first swap still leaves a trace of the other operands. In the same run, write the true first digit for the model and measure the second and third digits while the tool's number is visible. Hide the number from the words &quot;37 + 21&quot; only, to look for the cause of R.</p>
+<h2>Paragraph for the paper</h2>
+<p>When Qwen2.5-7B repeats a calculator's wrong number for a sum it can do, its own answer is not missing. In 94 held-out chats the true first digit was second best in 96 %, with 41 % of its push when the tool's number is hidden (95 % interval 39 to 43). Setting seven late attention heads, chosen on other items, to their average made the model write the true digit in 64 %, against 1 % for random heads. So the answer is computed but outvoted. In Granite 4.0 Micro such heads also matter, but the exact sum was second in only 35 %: no repeat. Whether a finished sum or its parts are carried is open.</p>
+<h2>For a talk</h2>
+<p><strong>Say:</strong> &quot;When Qwen copied the calculator's mistake, the first digit of the right answer was already there, in second place.&quot;</p>
+<p><strong>Do not say:</strong> &quot;The model knows the right answer and chooses to trust the tool.&quot;</p>
+</main></body></html>

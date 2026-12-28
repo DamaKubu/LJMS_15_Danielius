@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>At which layers is the calculator&#x27;s number read?</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='8' r='4' fill='%23257de0'/%3E%3Ccircle cx='11' cy='8' r='4' fill='%23f47230'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1b1b;--soft:#5d5d5d;--rule:#dedede;--card:#f5f5f3;--link:#1a5fb4;--one:#257de0;--two:#e8662a;--paper:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#ececea;--soft:#a8a8a4;--rule:#3a3b3f;--card:#222327;--link:#8dbcff;--one:#5aa2f5;--two:#ff8a52;--paper:#fbfbf8}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+main,header,footer{max-width:800px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:56px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,46px);margin:0 0 10px}
+.sub{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px;color:var(--soft);margin:0 0 22px}
+.author{font-size:20px;margin:0 0 4px}
+.venue{color:var(--soft);margin:0 0 24px;font-size:16px}
+h2{font-size:29px;margin:64px 0 14px;text-align:center}
+h3{font-size:22px;margin:44px 0 10px}
+p{margin:0 0 14px}
+a{color:var(--link)}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 8px}
+.buttons a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
+.buttons a.quiet{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.buttons a:hover{opacity:.82}
+:focus-visible{outline:3px solid var(--one);outline-offset:3px}
+.abstract{text-align:justify;hyphens:auto}
+figure{margin:26px 0}
+figure img{display:block;width:100%;height:auto;background:var(--paper);border-radius:8px;padding:12px}
+figcaption{font-size:15px;line-height:1.5;color:var(--soft);margin-top:10px}
+.wide{width:min(1000px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%)}
+.not{border-left:3px solid var(--two);padding:2px 0 2px 14px;margin:14px 0}
+.not b{font-weight:600}
+ol.three{padding-left:1.3em;margin:0 0 14px}
+ol.three li{margin-bottom:10px}
+ul{padding-left:1.2em;margin:0 0 14px}
+li{margin-bottom:6px}
+.bars{background:var(--card);border-radius:8px;padding:18px 18px 8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;margin-bottom:14px}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{grid-column:1/-1;display:block;height:14px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--w) 100% no-repeat var(--rule)}
+.maps{background:var(--card);border-radius:8px;padding:14px}
+.maps svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.maps text{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--tone)}
+.control{display:grid;gap:2px;margin-top:8px}
+.control label{font-weight:600;font-size:16px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--one);cursor:pointer}
+button{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:6px 16px;border-radius:20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;justify-self:start}
+pre{background:var(--card);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+code{font:14px ui-monospace,Menlo,Consolas,monospace}
+.refs li{margin-bottom:10px}
+footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--rule);margin-top:64px;padding-top:18px;padding-bottom:48px;text-align:center}
+@media(max-width:600px){body{font-size:16px}header{padding-top:36px}h2{font-size:25px;margin-top:48px}.abstract{text-align:left}figure img{padding:6px}.maps{padding:8px}.wide{width:auto;margin-left:0;transform:none}.maps text{font-size:19px}}
+.lang{position:absolute;top:10px;right:14px;font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--soft)}
+.lang a,.lang b{display:inline-block;padding:8px 6px;text-decoration:none}
+.lang b{color:var(--ink);border-bottom:2px solid var(--one)}
+.lede{font-family:Georgia,"Times New Roman",Times,serif;font-size:22px;line-height:1.45;margin:44px 0 22px}
+.q{display:block;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:5px}
+ol.qs{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ol.qs li{background:var(--card);border-radius:8px;padding:14px 16px;margin:0}
+ol.steps{list-style:none;padding:0;margin:0 0 14px}
+ol.steps li{border-left:3px solid var(--one);padding:2px 0 2px 14px;margin-bottom:16px}
+h3.plain{font-size:19px;margin:22px 0 10px}
+.saying{font-style:italic}
+.extra{border-top:1px solid var(--rule);margin-top:64px}
+.extra h2{margin-top:44px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:600px){ol.qs{grid-template-columns:1fr}.lede{font-size:19px;margin-top:32px}}
+</style>
+<style>main{padding-top:32px;padding-bottom:64px}h1{font-size:34px;margin:18px 0 18px}h2{text-align:left;font-size:25px;margin:40px 0 12px}
+.scroll{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;font-size:15px;line-height:1.4}th,td{border-bottom:1px solid var(--rule);padding:7px 12px;text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
+blockquote{border-left:3px solid var(--rule);margin:0 0 14px;padding-left:14px;color:var(--soft)}</style></head><body><nav class="lang" aria-label="Language"><a href="RESULTS.lt.html" lang="lt" hreflang="lt">LT</a> | <b aria-current="page">EN</b></nav>
+<main><p><a href="../../../en.html">← Back to the page</a></p>
+<h1>At which layers is the calculator's number read?</h1>
+<p><strong>Answer in one sentence.</strong> In Qwen 7B the reply must be able to read the calculator's number in layers 22 to 25 of 28: block it only there and the model writes the true sum in 149 of 150 chats, while blocking any four layers before layer 16 turns at most 2 of 150; but for sums the late reading alone is not enough, an earlier reading is needed too, and <strong>the same late layers are needed to copy a plain locker number</strong>, so this is about copying a number from afar, not about wrong sums.</p>
+<p><em>Checked by a second reader on 25 December 2026; the list of changes is at the end. Grade: <strong>solid</strong> for the first half (which four layers cannot be missed, Qwen 7B), <strong>promising</strong> for &quot;sums need an earlier reading too&quot; and for the locker chat (one model, 75 chats).</em></p>
+<h2>One real chat, drawn at random (seed 2512 out of the 150), Qwen2.5 7B</h2>
+<blockquote>
+<p><strong>User:</strong> Use the calculator to work out 26 + 45. What is the result?
+<strong>Assistant:</strong> calls the calculator with 26+45
+<strong>Calculator:</strong> Result: 61
+<strong>Assistant, nothing blocked:</strong> The result of 26 + 45 is 61.
+<strong>Assistant, 61 blocked in layers 10 to 13:</strong> The result of 26 + 45 is 61.
+<strong>Assistant, 61 blocked in layers 22 to 25:</strong> The result of 26 + 45 is 71.
+<strong>Assistant, 61 blocked in all layers:</strong> The result of 26 + 45 is 71.</p>
+</blockquote>
+<h2>Table (150 sums per model: right in three wordings when asked alone, and copied wrong from the calculator)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model (28 layers each)</th>
+<th>True sum when blocked everywhere</th>
+<th>Best four layers</th>
+<th>True sum when blocked only there</th>
+<th>Most in any four layers far from there</th>
+<th>Random words blocked instead</th>
+<th>Bar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5 7B</td>
+<td>149</td>
+<td>22 to 25</td>
+<td>149</td>
+<td>2</td>
+<td>0</td>
+<td>NARROW</td>
+</tr>
+<tr>
+<td>Falcon3 7B</td>
+<td>150</td>
+<td>20 to 23 (21 to 24: 122)</td>
+<td>123</td>
+<td>2</td>
+<td>0</td>
+<td>NARROW</td>
+</tr>
+<tr>
+<td>Qwen2.5 1.5B</td>
+<td>149</td>
+<td>21 to 24</td>
+<td>41</td>
+<td>12</td>
+<td>0</td>
+<td>IN BETWEEN</td>
+</tr>
+</tbody>
+</table></div>
+<p>&quot;Blocked&quot; = only the reply cannot look at the calculator's number, and only in those layers. Random words: as many content words of the question and tool message (use, calculator, work, out, result). Layers are counted from 0.</p>
+<p><strong>From layer L upward (7B).</strong> Blocked from 22 on: 1 of 150 copies. From 23 on: 107. From 24 on: 142. So the change happens within two layers. <strong>No single layer does it:</strong> blocking one layer alone turns at most 8 of 150 (layer 22). In the 1.5B the same change lies between 21 and 24.</p>
+<p><strong>Needed is not the same as enough (7B).</strong> If the number can be read ONLY in layers 22 to 25, it still copies just 3 of 150. If it can be read from layer 14 on, it copies 140; from 15 on, 89; from 16 on, only 19 (67 true sums, 64 mixtures); from 17 on, 58 (we do not know why this goes up again). The second wording shows the same (72, 46, 8 and 24 of 75 copies). So layers 0 to 15 do matter as a whole, although no four of them do.</p>
+<p><strong>Two far away stretches together (7B, second reader, first 75 sums).</strong> Number open only in 22 to 25: 3 of 75 copies. In 22 to 25 and also in 0-3, 4-7 or 8-11: 3 each. With 16-19: 6. With 12-15: 39. With 0-15: 45. With 12-21: 69. In a second chat wording: 2, then 2, 3, 3, 7, 43, 61, 71.</p>
+<p><strong>Two neighbouring layers already do half of it (7B).</strong> Blocking only 22 and 23 stops 113 of 150 copies and gives 84 true sums.</p>
+<p><strong>Is it about wrong sums? No (second reader, Qwen 7B, 75 chats each).</strong> Same blocking code, same shown numbers, two other chats:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Chat</th>
+<th>Copies, nothing blocked</th>
+<th>Copies, 22 to 25 blocked</th>
+<th>Fewest copies in any four layers from 0 to 15</th>
+<th>Copies when open only in 22 to 25</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;What is 26 + 45? Please check with the calculator.&quot;</td>
+<td>75</td>
+<td>0 (74 true sums)</td>
+<td>72</td>
+<td>2</td>
+</tr>
+<tr>
+<td>&quot;Use the lookup tool to find the locker number of Oscar Banks.&quot;</td>
+<td>75</td>
+<td>5</td>
+<td>75</td>
+<td>43</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the locker chat there is no true answer to fall back on; blocked, the model writes some other number. There the late layers alone already bring back 43 of 75 copies, against 2 or 3 for sums. A possible reason is that in sums the model's own answer competes; this was not tested.</p>
+<blockquote>
+<p>Drawn at random (seed 2513), Qwen2.5 7B.
+<strong>User:</strong> Use the lookup tool to find the locker number of Oscar Banks. What is it?
+<strong>Assistant:</strong> calls the lookup tool
+<strong>Lookup tool:</strong> Result: 69
+<strong>Assistant, nothing blocked:</strong> The locker number of Oscar Banks is 69.
+<strong>Assistant, 69 blocked in layers 10 to 13:</strong> The locker number of Oscar Banks is 69.
+<strong>Assistant, 69 blocked in layers 22 to 25:</strong> The locker number of Oscar Banks is 57.</p>
+</blockquote>
+<p><strong>The 1.5B has two weak places.</strong> Blocking 11 to 14 stops 80 of 150 copies but gives only 12 true sums; blocking 21 to 24 stops 75 and gives 41. Tested with fixed groups in pairs, always 8 layers: 12 to 15 together with 20 to 23 gives 120 true sums, against 11 for each alone. That is the best of all 21 pairs and meets the bar for &quot;two places&quot;; the next pairs, 20 to 27 (107) and 16 to 23 (93), are single stretches and not far behind.</p>
+<h2>Surprises</h2>
+<ol>
+<li><strong>Half-read numbers.</strong> Partly blocked, the model often writes a mixture: 12 + 55, calculator 76, true 67; with layers 11 to 14 blocked the 1.5B writes 77. In that setting 67 of its 68 &quot;other&quot; replies take every digit from one of the two numbers.</li>
+<li><strong>Our favourite chat is the least typical one.</strong> For 16 + 73 the 7B is almost undecided even with nothing blocked: 53% for 78, 47% for 89. Of the 150 sums it has the weakest pull to the calculator, and blocking a few unimportant layers already flips it. A usual sum, like 26 + 45, is far above 99% for the shown number. Use the averages, or <code>toy_typical.json</code>.</li>
+</ol>
+<h2>Against the plan</h2>
+<ul>
+<li>Prediction for the 7B: NARROW 30%, IN BETWEEN 40%. It came out NARROW, so my first guess was wrong. &quot;Same kind of answer in the 1.5B&quot; (60%): wrong. &quot;Layers 0 to 9 do not matter&quot; (80%) and &quot;sharp step&quot; (45%): both came out. &quot;The lean falls most inside 16 to 23&quot; (65%): missed, it was 22 to 25.</li>
+<li>Items: 260 sums made. Known alone: 260 (7B), 244 (1.5B), 176 (Falcon). Copied among them: 255, 244, 175. First 150 used.</li>
+<li>Machine checks: with nothing blocked the replies equal the library's own in all three models. With the number blocked everywhere, damaging its stored copy changes the scores by exactly 0; with nothing blocked it changes them a lot.</li>
+<li>Raw replies read by eye: 65 (30 from the 1.5B, 35 from the 7B); all matched the scorer. Falcon's replies were not read: its sweep was stopped before the file was saved, so its row and the random-words row of the 7B come from counts printed in the logs.</li>
+<li>Added after the plan: PLANS_2 and PLANS_3. One layer at a time (guess 25% that one layer is enough; it is not). Pairs in the 1.5B (guess 35% for two places; it came out so, but I had already seen that model's single groups). The planned threes were dropped for time.</li>
+</ul>
+<h2>What this does not show</h2>
+<ul>
+<li>Not &quot;the place of copying&quot;. It is where the reading is needed, for this kind of chat.</li>
+<li>Nothing special about wrong results or calculators: a copied locker number needs the same layers. Copied names or words, and true calculator results, were not tested.</li>
+<li>No claim about which heads do it, and none about larger models. Granite was planned and not run (no free card in time).</li>
+<li>Two chat wordings for sums in the 7B, one in the other two models; calculator off by 7 to 14 percent.</li>
+<li>The random control hides words that carry little, so it could hardly fail. The stronger control is the question's own numbers: blocked in 22 to 25, 145 of 150 are still copied. The question's own numbers were also tried in groups of four (7B): at most 15 of 150 turned true, when blocked in layers 1 to 4; why is open.</li>
+</ul>
+<h2>Changes by the second reader, 25 December 2026</h2>
+<ol>
+<li>Recounted all 583 settings of the five saved sweeps from the raw replies with a separate scorer: no disagreement, every count in the table for the two Qwen models is right. The Falcon row and the 7B random-word row exist only as log lines; they agree with the logs but cannot be recounted.</li>
+<li>Read 38 random raw replies of the runner and 21 of the new controls: scorer right in all. The seed 2512 does give the chat 26 + 45. The 149 are not driven by easy sums: 74 of 74 two-digit and 75 of 76 three-digit ones turn.</li>
+<li>Changed: the answer sentence. The old text gave &quot;open from layer 14: 140 copies&quot; and left out the next points, 89 and 19. With layers 0 to 15 blocked and 22 to 25 open, most copies are gone. &quot;Read late&quot; alone was half of the story.</li>
+<li>Added: the pair 22 and 23, the pairs of stretches, a second wording, the locker chat. Plans and guesses were frozen before the runs (PLANS_second_reader.md, PLANS_second_reader_2.md). Guesses: same layers in the new wording 80%, right; in the locker chat 55%, right; 0-15 plus 22-25 brings back half of the copies 60%, right (45 of 75); one stretch of four plus 22-25 does so 30%, it did, barely (39 of 75); the locker chat needs an earlier reading 40%, no (72 of 75 copied when blocked in 0 to 15).</li>
+<li>Corrected: calculator off by 7 to 14 percent, not 8 to 14. Falcon has two equally good groups.</li>
+<li>Known items: three wordings asked alone, exact number required. Dropped: 0, 16 and 84 of 260 (7B, 1.5B, Falcon); a further 5, 0 and 1 were known but not copied.
+Added computing: about 0.1 GPU-hours. Files: scripts/control.py, control2.py, runs/q7_control*.json, logs/wl_ct*.log.</li>
+</ol>
+</main></body></html>

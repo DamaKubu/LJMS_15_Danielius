@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numbers in claim.tex and where they come from</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='8' r='4' fill='%23257de0'/%3E%3Ccircle cx='11' cy='8' r='4' fill='%23f47230'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1b1b1b;--soft:#5d5d5d;--rule:#dedede;--card:#f5f5f3;--link:#1a5fb4;--one:#257de0;--two:#e8662a;--paper:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17181b;--ink:#ececea;--soft:#a8a8a4;--rule:#3a3b3f;--card:#222327;--link:#8dbcff;--one:#5aa2f5;--two:#ff8a52;--paper:#fbfbf8}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-wrap:break-word}
+main,header,footer{max-width:800px;margin:0 auto;padding:0 20px}
+header{text-align:center;padding-top:56px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",Times,serif;font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(30px,5.4vw,46px);margin:0 0 10px}
+.sub{font-family:Georgia,"Times New Roman",Times,serif;font-size:21px;color:var(--soft);margin:0 0 22px}
+.author{font-size:20px;margin:0 0 4px}
+.venue{color:var(--soft);margin:0 0 24px;font-size:16px}
+h2{font-size:29px;margin:64px 0 14px;text-align:center}
+h3{font-size:22px;margin:44px 0 10px}
+p{margin:0 0 14px}
+a{color:var(--link)}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 8px}
+.buttons a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:16px}
+.buttons a.quiet{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.buttons a:hover{opacity:.82}
+:focus-visible{outline:3px solid var(--one);outline-offset:3px}
+.abstract{text-align:justify;hyphens:auto}
+figure{margin:26px 0}
+figure img{display:block;width:100%;height:auto;background:var(--paper);border-radius:8px;padding:12px}
+figcaption{font-size:15px;line-height:1.5;color:var(--soft);margin-top:10px}
+.wide{width:min(1000px,calc(100vw - 24px));margin-left:50%;transform:translateX(-50%)}
+.not{border-left:3px solid var(--two);padding:2px 0 2px 14px;margin:14px 0}
+.not b{font-weight:600}
+ol.three{padding-left:1.3em;margin:0 0 14px}
+ol.three li{margin-bottom:10px}
+ul{padding-left:1.2em;margin:0 0 14px}
+li{margin-bottom:6px}
+.bars{background:var(--card);border-radius:8px;padding:18px 18px 8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:end;margin-bottom:14px}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{grid-column:1/-1;display:block;height:14px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--w) 100% no-repeat var(--rule)}
+.maps{background:var(--card);border-radius:8px;padding:14px}
+.maps svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.maps text{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:0 0 6px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--tone)}
+.control{display:grid;gap:2px;margin-top:8px}
+.control label{font-weight:600;font-size:16px}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--one);cursor:pointer}
+button{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:6px 16px;border-radius:20px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;justify-self:start}
+pre{background:var(--card);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+code{font:14px ui-monospace,Menlo,Consolas,monospace}
+.refs li{margin-bottom:10px}
+footer{color:var(--soft);font-size:14.5px;border-top:1px solid var(--rule);margin-top:64px;padding-top:18px;padding-bottom:48px;text-align:center}
+@media(max-width:600px){body{font-size:16px}header{padding-top:36px}h2{font-size:25px;margin-top:48px}.abstract{text-align:left}figure img{padding:6px}.maps{padding:8px}.wide{width:auto;margin-left:0;transform:none}.maps text{font-size:19px}}
+.lang{position:absolute;top:10px;right:14px;font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--soft)}
+.lang a,.lang b{display:inline-block;padding:8px 6px;text-decoration:none}
+.lang b{color:var(--ink);border-bottom:2px solid var(--one)}
+.lede{font-family:Georgia,"Times New Roman",Times,serif;font-size:22px;line-height:1.45;margin:44px 0 22px}
+.q{display:block;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:5px}
+ol.qs{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+ol.qs li{background:var(--card);border-radius:8px;padding:14px 16px;margin:0}
+ol.steps{list-style:none;padding:0;margin:0 0 14px}
+ol.steps li{border-left:3px solid var(--one);padding:2px 0 2px 14px;margin-bottom:16px}
+h3.plain{font-size:19px;margin:22px 0 10px}
+.saying{font-style:italic}
+.extra{border-top:1px solid var(--rule);margin-top:64px}
+.extra h2{margin-top:44px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+@media(max-width:600px){ol.qs{grid-template-columns:1fr}.lede{font-size:19px;margin-top:32px}}
+</style>
+<style>main{padding-top:32px;padding-bottom:64px}h1{font-size:34px;margin:18px 0 18px}h2{text-align:left;font-size:25px;margin:40px 0 12px}
+.scroll{overflow-x:auto;margin:0 0 18px}table{border-collapse:collapse;font-size:15px;line-height:1.4}th,td{border-bottom:1px solid var(--rule);padding:7px 12px;text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}
+blockquote{border-left:3px solid var(--rule);margin:0 0 14px;padding-left:14px;color:var(--soft)}</style></head><body><nav class="lang" aria-label="Language"><a href="claim_numbers.lt.html" lang="lt" hreflang="lt">LT</a> | <b aria-current="page">EN</b></nav>
+<main><p><a href="../../en.html">← Back to the page</a></p>
+<h1>Numbers in claim.tex and where they come from</h1>
+<blockquote>
+<p>Version of 28 December 2026, &quot;Three small experiments&quot; (claim.tex), rewritten to follow the talk: Section 2 asking (the game with the password), Section 3 the wrong calculator, Section 4 dog and perro, Section 5 what we do not know, Appendix A the rotation between two models, Appendix B with Table 1, &quot;Details of the experiments&quot;. Figures 1 and 3 are sketches, Figure 2 is reliance on the calculator, Figure 4 is translation by layer. The paper now states only a few numbers; the other rows below (number words, agreement of 14 networks, attention heads, Gemma, Pythia, single layers) are measurements that are no longer in the text, and the words &quot;check (a)&quot;, &quot;check (b)&quot;, &quot;hidden&quot;, &quot;missing&quot;, &quot;Table 2&quot; and the section numbers inside the tables refer to earlier drafts. No number changed in this version.</p>
+</blockquote>
+<p>Recomputed on 28 December 2026 with <code>python3 claim_check.py</code> (reads only; paths below are relative to <code>results/deep/</code>). &quot;Recomputed&quot; gives the value from the json or npz file before rounding. Figures: <code>python3 claim_figures.py</code>.</p>
+<h2>Translation (Section 4; Table 1, rows &quot;Translation&quot;; Figure 4)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In the text</th>
+<th>Recomputed</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31 % plain test, Qwen2.5 1.5B, Spanish</td>
+<td>30.9</td>
+<td>second_reader/lang_q1.5B.json, main, none.all (500 divisions)</td>
+</tr>
+<tr>
+<td>79 % after the language direction is removed</td>
+<td>78.6</td>
+<td>same, pc1.all</td>
+</tr>
+<tr>
+<td>87 % among Spanish candidates, nothing removed</td>
+<td>86.8</td>
+<td>same, none.other</td>
+</tr>
+<tr>
+<td>&quot;changes its rate by one point&quot;</td>
+<td>86.8 -&gt; 88.3</td>
+<td>same, pc1.other</td>
+</tr>
+<tr>
+<td>random direction 31 % (&quot;changes nothing&quot;)</td>
+<td>30.9 / 31.1</td>
+<td>same, rand_whole.all / rand_span.all</td>
+</tr>
+<tr>
+<td>119 other words, 120 words, 60 + 60 pairs, ten groups, eight sentences, depth 0.45</td>
+<td>-</td>
+<td>shapes/RESULTS_languages.md, method</td>
+</tr>
+<tr>
+<td>layer 13 of 28; 500 divisions</td>
+<td>-</td>
+<td>second_reader/RESULTS.md</td>
+</tr>
+<tr>
+<td>direction = difference of language means, cosine above 0.99</td>
+<td>0.996</td>
+<td>second_reader/lang_q1.5B.json, cos_pc1_mean</td>
+</tr>
+<tr>
+<td>part (a) above 80 % through the middle layers</td>
+<td>layers 4 to 21</td>
+<td>same file, key layers</td>
+</tr>
+<tr>
+<td>plain test 67 % after layer 6</td>
+<td>66.5</td>
+<td>same</td>
+</tr>
+<tr>
+<td>&quot;first layers part (a) fails&quot;</td>
+<td>30, 35, 43 % at layers 0, 1, 2</td>
+<td>same</td>
+</tr>
+<tr>
+<td>14 models, 11 languages, 154 cells, 132 with a shared map</td>
+<td>154, 132</td>
+<td>shapes/runs/langs/*.json (Qwen2.5 0.5B left out, as in shapes/RESULTS_languages.md)</td>
+</tr>
+<tr>
+<td>132 cells: plain 17, (a) 68, (b) 54, random 17</td>
+<td>16.9, 67.5, 54.5 (54.497), 16.9</td>
+<td>same; shapes/RESULTS_languages.md gives 17, 68, 54, 17</td>
+</tr>
+<tr>
+<td>part (a) rises from 68 to 78 % on removal (limits)</td>
+<td>67.5 -&gt; 77.8</td>
+<td>same</td>
+</tr>
+<tr>
+<td>rank correlation 0.93 over 154 cells</td>
+<td>0.926</td>
+<td>same; <strong>computed for this draft, one program, not second-checked</strong></td>
+</tr>
+<tr>
+<td>largest excess over the bound outside Gemma 3 4B: 4 points</td>
+<td>4.2</td>
+<td>same; new</td>
+</tr>
+<tr>
+<td>8 of 11 cells of Gemma 3 4B above the bound</td>
+<td>8</td>
+<td>same; new</td>
+</tr>
+<tr>
+<td>Gemma 3 4B Spanish: part (a) 34 % before, 86 % after (limits)</td>
+<td>34.0, 85.8</td>
+<td>shapes/runs/langs/gemma3-4b.json</td>
+</tr>
+<tr>
+<td>nine transformers, two state space, three mixed</td>
+<td>-</td>
+<td>shapes/RESULTS_languages.md (87, 18 and 27 cells of 11)</td>
+</tr>
+<tr>
+<td>number word and digits: 3, 100, 100, random 17</td>
+<td>2.7, 100.0, 100.0, 17.1</td>
+<td>notation/result.json, Qwen1.5B, 72 pairs</td>
+</tr>
+<tr>
+<td>four of the 14 models are one family</td>
+<td>-</td>
+<td>shapes/RESULTS_languages.md</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Rotation and agreement of models (Appendix A; Table 1, row &quot;Rotation&quot;)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In the text</th>
+<th>Recomputed</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>seven other trained models: agreement 0.76 to 0.85</td>
+<td>0.761 to 0.850</td>
+<td>recomputed from one_map/conv_*.npz and points.npz at depth 0.45; equal to one_map/judge.json, plain</td>
+</tr>
+<tr>
+<td>Gemma 3 4B and 12B: 0.24 and 0.30</td>
+<td>0.245, 0.296</td>
+<td>same</td>
+</tr>
+<tr>
+<td>with five largest coordinates removed: 0.80 and 0.83</td>
+<td>0.795, 0.829</td>
+<td>same; judge.json, drop</td>
+</tr>
+<tr>
+<td>other trained models change by less than 0.03</td>
+<td>at most 0.027</td>
+<td>same</td>
+</tr>
+<tr>
+<td>five untrained networks: within 0.02 of zero, both ways; mean 0.00</td>
+<td>-0.016 to 0.007</td>
+<td>same</td>
+</tr>
+<tr>
+<td>one coordinate holds 82 % of the variance in Gemma 3 4B</td>
+<td>0.818 (coordinate 443)</td>
+<td>one_map/points.npz; one_map/recheck.md</td>
+</tr>
+<tr>
+<td>rotation test with Gemma 28 to 53 %</td>
+<td>28.3 to 53.2 (my 10 divisions)</td>
+<td>one_map/RESULTS.md, recheck.md (30 to 52 with 50 divisions)</td>
+</tr>
+<tr>
+<td>with the largest coordinate removed at least 88 %</td>
+<td>89.7 to 98.8 (my 10 divisions)</td>
+<td>one_map/recheck.md: 88 to 100</td>
+</tr>
+<tr>
+<td>among the 13 other models the same</td>
+<td>87.8 to 100</td>
+<td>one_map/RESULTS.md: 88 to 100</td>
+</tr>
+<tr>
+<td>13 other models, nine outside models, 120 words</td>
+<td>-</td>
+<td>one_map/judge.py, RESULTS.md</td>
+</tr>
+<tr>
+<td>Pythia near zero at steps 0 and 64, both ways</td>
+<td>-0.002 to 0.024</td>
+<td>one_map/judge_pythia.json (one training run per size)</td>
+</tr>
+<tr>
+<td>Figure 3b end values</td>
+<td>0.70, 0.78, 0.79</td>
+<td>same</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not planned in advance: one_map/RESULTS.md calls the rotation analysis exploratory. The converge predictions (P4) named &quot;a few huge coordinates&quot; as one of two possibilities before the run.</p>
+<h2>Sum (Section 3; Table 1, rows &quot;Reliance&quot; and &quot;Trace&quot;; Figure 2)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In the text</th>
+<th>Recomputed</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>61 for 26 + 45; 71</td>
+<td>-</td>
+<td>drill/which_layers/RESULTS.md (the chat)</td>
+</tr>
+<tr>
+<td>correct first digit best after the tool's: 96 % of 94 items</td>
+<td>95.7, n 94</td>
+<td>mech/runs/q7/test_main.npz (ST rest); mech/RESULTS.md</td>
+</tr>
+<tr>
+<td>seven heads replaced: correct first digit written in 64 %</td>
+<td>63.8</td>
+<td>same (ST_both top)</td>
+</tr>
+<tr>
+<td>random sets of seven heads: 1 % (&quot;almost never&quot;)</td>
+<td>1.38</td>
+<td>mech/runs/q7/test_sets.npz</td>
+</tr>
+<tr>
+<td>Granite 4.0 Micro: 35 % of 86; heads 55 %; random 0</td>
+<td>34.9, n 86; 54.7; 0.23</td>
+<td>mech/runs/granite/*.npz (20 heads there, see mech/RESULTS.md)</td>
+</tr>
+<tr>
+<td>chance about 13 %</td>
+<td>-</td>
+<td>mech/RESULTS.md</td>
+</tr>
+<tr>
+<td>plain test 0 (selected)</td>
+<td>tool's digit on top in 100 %</td>
+<td>same files</td>
+</tr>
+<tr>
+<td>149 of 150 with layers 22 to 25 blocked</td>
+<td>149, start layer 22</td>
+<td>drill/which_layers/runs/q7_tool.json</td>
+</tr>
+<tr>
+<td>&quot;four early layers almost never&quot;</td>
+<td>at most 2 of 150 before layer 16</td>
+<td>same</td>
+</tr>
+<tr>
+<td>150 items; layers counted from 0; 28 layers</td>
+<td>-</td>
+<td>drill/which_layers/RESULTS.md</td>
+</tr>
+<tr>
+<td>empty tool response had the same effect (limits)</td>
+<td>-</td>
+<td>the log of an earlier study, not in this repository, as in paper.tex</td>
+</tr>
+<tr>
+<td>linear reader also for problems the model cannot solve</td>
+<td>-</td>
+<td>know_say_act/stats/exp1b.txt, README.md, as in paper.tex</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Not found (Section 5; Table 1, row &quot;Lithuanian&quot;)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In the text</th>
+<th>Recomputed</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen2.5 0.5B Lithuanian: plain 1, (a) 5, (b) 0, random 1</td>
+<td>0.6, 4.7, 0.4, 0.6</td>
+<td>shapes/runs/langs/qwen2.5-0.5b.json</td>
+</tr>
+<tr>
+<td>translates 1 % on request</td>
+<td>0.8</td>
+<td>why_lt/qwen2.5-0.5B.json</td>
+</tr>
+<tr>
+<td>same model, Spanish: 25 % before, 65 % after</td>
+<td>24.6, 65.0</td>
+<td>shapes/runs/langs/qwen2.5-0.5b.json; second_reader/RESULTS.md 25, 65</td>
+</tr>
+<tr>
+<td>Llama 3.1 8B Lithuanian: plain 0, (a) 34, (b) 12, random 0</td>
+<td>0.3, 33.9, 11.7, 0.3</td>
+<td>shapes/runs/langs/llama3.1-8b.json</td>
+</tr>
+<tr>
+<td>translates 80 % on request</td>
+<td>80.0</td>
+<td>why_lt/llama3.1-8b.json</td>
+</tr>
+<tr>
+<td>five models translate 1 to 86 %</td>
+<td>0.8, 16.7, 50.0, 80.0, 85.8</td>
+<td>why_lt/*.json (one program)</td>
+</tr>
+<tr>
+<td>rate among Lithuanian candidates after removal rises with it</td>
+<td>5.0, 12.5, 34.6, 44.9, 49.0</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Lithuanian sentence: 49 % after removal</td>
+<td>49.3</td>
+<td>why_lt/llama3.1-8b.context.json</td>
+</tr>
+</tbody>
+</table></div>
+<p>A point that does not fit and is in the paper: before removal, part (a) for Lithuanian in Gemma 3 4B is 13 %, below Llama's 34 %, although Gemma translates more. This is the large coordinate again (limits, &quot;the two parts can disagree&quot;).</p>
+<h2>Additions for the version with worked examples and an appendix</h2>
+<p>Main text now states few measured numbers (Table 2, 0.93, 82 %, 96 %, and 0.16 quoted from Huh and others); the rest is in Appendix A and is covered by the tables above. Further items:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>In the text</th>
+<th>Recomputed</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;about a third ... about four fifths&quot; (Section 3)</td>
+<td>30.9, 78.6</td>
+<td>second_reader/lang_q1.5B.json</td>
+</tr>
+<tr>
+<td>&quot;part (a) holds for a third of them and the plain test after removal for an eighth&quot; (Section 6)</td>
+<td>33.9, 11.7</td>
+<td>shapes/runs/langs/llama3.1-8b.json</td>
+</tr>
+<tr>
+<td>&quot;over all models part (a) rises by about ten points&quot; (limits)</td>
+<td>67.5 -&gt; 77.8</td>
+<td>shapes/runs/langs/*.json</td>
+</tr>
+<tr>
+<td>Appendix: plain test 21 % after layer 19; after removal 72 to 79 % in layers 5 to 22; part (a) 30 to 43 % in layers 0 to 2</td>
+<td>21.0; 71.7 to 79.1; 30.3, 34.5, 42.7</td>
+<td>second_reader/lang_q1.5B.json, layers</td>
+</tr>
+<tr>
+<td>Appendix: wrong pairs &quot;almost the same&quot;</td>
+<td>78 against 79</td>
+<td>second_reader/RESULTS.md</td>
+</tr>
+<tr>
+<td>Appendix: second program 17 and 55 %</td>
+<td>-</td>
+<td>langs_check/RESULTS.md</td>
+</tr>
+<tr>
+<td>Appendix: map fitted on shuffled words 2 %</td>
+<td>-</td>
+<td>one_map/RESULTS.md</td>
+</tr>
+<tr>
+<td>Appendix: other words blocked: none; 255 of 260; off by 7 to 14 %</td>
+<td>0; 255, 260</td>
+<td>drill/which_layers/summary.json, runs/q7_items.json, RESULTS.md</td>
+</tr>
+<tr>
+<td>Appendix: tool's digit still written in 35 % with heads replaced</td>
+<td>35.1</td>
+<td>mech/runs/q7/test_main.npz</td>
+</tr>
+<tr>
+<td>Appendix: Granite random sets below 1 %, 20 heads</td>
+<td>0.23</td>
+<td>mech/runs/granite/test_sets.npz, mech/RESULTS.md</td>
+</tr>
+<tr>
+<td>Appendix: Llama Lithuanian 12 % and 49 % by sentence</td>
+<td>11.6, 49.3</td>
+<td>why_lt/llama3.1-8b.context.json</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Invented numbers (illustrations, marked as such in the text)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Numbers</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 1</td>
+<td>dog (0, +1), cat (1.5, +1), perro (0.5, -1), gato (2, -1), šuo (3, -1); distances 1.5, 2.1, 2.8, 3.6 and 1.5, 0.5, 2, 3</td>
+<td>Euclidean distances, computed: 1.5, 2.06, 2.83, 3.61</td>
+</tr>
+<tr>
+<td>Section 4</td>
+<td>dog (3, 1, 0), cat (-3, 0.9, 0.1), car (3, 0, 1); cosines -0.82, 0.90; without the first coordinate 0.99, 0</td>
+<td>computed: -0.817, 0.900, 0.994, 0</td>
+</tr>
+<tr>
+<td>Section 5</td>
+<td>scores 9, 4, below 1</td>
+<td>none needed</td>
+</tr>
+</tbody>
+</table></div>
+</main></body></html>
