@@ -1,0 +1,10 @@
+{
+  "title": "What a language model says, relies on and \"knows\": three small experiments",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Draft paper, slides (in Lithuanian), data and notebooks of a talk at LJMS'15, 28 December 2026. Not peer reviewed. The methods are known ones and the experiments are small. Most of the code was written with AI agents.",
+  "creators": [{"name": "Kundrotas, Danielius"}],
+  "license": "cc-by-4.0",
+  "keywords": ["language models", "interpretability", "self-report", "activation steering"],
+  "related_identifiers": [{"identifier": "https://github.com/DamaKubu/LJMS_15_Danielius", "relation": "isSupplementTo", "resource_type": "software"}]
+}
