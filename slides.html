@@ -1208,7 +1208,7 @@ SCENES.papers = () => {
   text("Iš kur idėjos", 110, 150, 100, {b: 1});
   PAPERS.forEach(([k, q, c, list], i) => {
     const x = 110 + i * 600; mark(k, x + 26, 272, 26, 1); text(q, x + 75, 290, 62, {b: 1, c});
-    list.forEach(([one, two, who], n) => { const y = 390 + n * 205; text(one, x, y, 40, {b: 1}); text(two, x, y + 48, 40, {b: 1}); text(who, x, y + 98, 36, {c: "soft"}); });
+    list.forEach(([one, two, who], n) => { const y = 390 + n * 205; text(one, x, y, 37, {b: 1}); text(two, x, y + 46, 37, {b: 1}); text(who, x, y + 98, 36, {c: "soft"}); });
   });
   text("Straipsnius rinkti padėjo DI agentai.", 110, 1040, 32, {c: "soft"});
 };
