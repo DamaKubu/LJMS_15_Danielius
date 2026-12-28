@@ -297,11 +297,11 @@ function pair(x, y, size, apart) {
 
 SCENES.me = v => {
   text("Apie mane", 110, 180, 110, {b: 1});
-  const stops = [["Fizika", "bakalauras", 250], ["Mamba", "prieš ~2 metus", 720], ["Duomenų mokslas", "", 1190], ["Dronai", "darbas, jau metai", 1670]], y = 520;
-  line(250, y, 1670, y, "soft", 8);
+  const stops = [["Fizika", "bakalauras: statistika", 280], ["Matematika", "gretutinės: Mamba", 760], ["Duomenų mokslas", "", 1240], ["Dronai", "darbas, jau metai", 1670]], y = 520;
+  line(280, y, 1670, y, "soft", 8);
   stops.forEach(([name, small, x], i) => { dot(x, y, 20, i === 3 ? "plant" : "ink"); text(name, x, y - 60, 54, {al: "center", b: 1, c: i === 3 ? "plant" : "ink"}); if (small) { text(small, x, y + 75, 42, {al: "center", c: "soft"}); } });
-  text("+ gretutinė matematika", 270, y + 130, 42, {al: "center", c: "soft"});
-  film("pink", 623, y + 130, 230); film("purple", 1573, y + 130, 230);
+  text("mechanistinis", 760, y + 127, 42, {al: "center", c: "soft"}); text("interpretavimas", 760, y + 179, 42, {al: "center", c: "soft"});
+  film("pink", 663, y + 215, 200); film("purple", 1573, y + 130, 230);
 };
 
 /* ---------- one solid, three shadows: a cylinder cut to a wedge. x, z across; y up ---------- */
