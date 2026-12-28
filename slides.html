@@ -322,7 +322,7 @@ function room(e, T, cx, cy, k) {
   const seen = n => n[1] * sp + (n[0] * sa + n[2] * ca) * cp > 0, lit = n => .3 + .7 * Math.max(0, n[0] * .45 + n[1] * .8 + n[2] * .4);
   const walls = [[[S_WALL, S_FLOOR, S_WALL], [S_FAR, S_FLOOR, S_WALL], [S_FAR, S_FLOOR, S_FAR], [S_WALL, S_FLOOR, S_FAR]], [[S_WALL, S_FLOOR, S_WALL], [S_WALL, S_FLOOR, S_FAR], [S_WALL, S_HIGH, S_FAR], [S_WALL, S_HIGH, S_WALL]], [[S_WALL, S_FLOOR, S_WALL], [S_FAR, S_FLOOR, S_WALL], [S_FAR, S_HIGH, S_WALL], [S_WALL, S_HIGH, S_WALL]]];
   for (const w of walls) { fill(w, C.panel, 1); alpha(1); g.strokeStyle = C.faint; g.lineWidth = 4; g.beginPath(); for (const q of w) { g.lineTo(...at(q)); } g.closePath(); g.stroke(); }
-  for (const [points, colour] of SHADOWS) { fill(points, C[colour], .9 * e); }
+  SHADOWS.forEach(([points, colour], i) => { fill(points, C[colour], .9 * (Array.isArray(e) ? e[i] : e)); });
   const faces = [];
   for (let i = 0; i < SOLID_N; i++) { const t = (SOLID_AT[i] + SOLID_AT[i + 1]) / 2; faces.push([[SOLID_LOW[i], SOLID_LOW[i + 1], SOLID_TOP[i + 1], SOLID_TOP[i]], [Math.cos(t), 0, Math.sin(t)]]); }
   faces.push([SOLID_TOP.filter(q => q[0] >= -1e-9), [.894, .447, 0]], [SOLID_TOP.filter(q => q[0] <= 1e-9), [-.894, .447, 0]]);
@@ -345,16 +345,19 @@ function sign(i, x, y, r, a) {
   if (i === 0) { g.arc(x, y, r, 0, 7); } else if (i === 1) { g.rect(x - r, y - r, 2 * r, 2 * r); } else { g.moveTo(x - r, y + r); g.lineTo(x + r, y + r); g.lineTo(x, y - r); g.closePath(); }
   g.fill();
 }
-SCENES.word = v => {
-  const y = mix(610, 330, v.split);
-  text("Modelis", W / 2, y - mix(265, 165, v.split), mix(84, 60, v.split), {al: "center", c: "soft"});
-  text(v.ask > .5 ? "„žino“?" : "žino.", W / 2, y, mix(300, 190, v.split), {al: "center", b: 1});
-  THREE.forEach((q, i) => {
-    const x = 350 + i * 610, a = clamp(v.split * 3.2 - i * .9 - .3);
-    if (a > 0) { arrow(W / 2, 400, mix(W / 2, x + (1 - i) * 60, a), mix(400, 590, a), q[2], 11, {a}); }
-    text(q[0], x, 705, 84, {al: "center", b: 1, c: q[2], a}); q[1].forEach((small, n) => { text(small, x, 780 + n * 54, 44, {al: "center", c: "ink", a}); });
+/* one body, three shadows: one shadow for each question */
+SCENES.word = (v, e, T) => {
+  const shown = [0, 1, 2].map(i => clamp(v.split * 3.2 - i * .9 - .3));
+  room(shown, T, 1400, 690, 142);
+  text("Modelis", 110, 210, 84, {c: "soft"}); text("„žino“?", 100, 380, 190, {b: 1});
+  ASK.forEach((q, i) => {
+    const y = 575 + i * 140, x = 165, a = shown[i];
+    if (a <= 0) { return; }
+    alpha(a); g.fillStyle = C[q[1]]; g.beginPath();
+    if (i === 0) { g.arc(x, y - 28, 42, 0, 7); } else if (i === 1) { g.rect(x - 39, y - 67, 78, 78); } else { g.moveTo(x, y - 72); g.lineTo(x + 46, y + 12); g.lineTo(x - 46, y + 12); }
+    g.fill(); text(q[0], 250, y, 92, {b: 1, c: q[1], a});
   });
-  text("Kurį iš trijų turite galvoje?", W / 2, 985, 72, {al: "center", b: 1, a: v.ask});
+  text("Kurį iš trijų turite galvoje?", 110, 1010, 60, {b: 1, a: v.ask});
 };
 
 /* ---------- the agent that said "it works": one picture for the three questions ---------- */
@@ -1259,6 +1262,7 @@ async function showLab(name) {
     lab = chain.shift(); f.src = lab ? `${lab}/${name}?theme=${C === THEMES.light ? "light&light" : "dark"}` : blobPage(name);
   }
 }
+if (window.opener) { setInterval(() => window.opener && window.opener.postMessage({talk: "at", n: step, full: step === PLAN.length - 1}, "*"), 1000); } /* the speaker's window finds this one again after a reload */
 addEventListener("message", ev => { const f = Object.values(frames)[0]; if (f && ev.source === f.contentWindow && ev.data && ev.data.lab === "fail") { nextLab(f); return; } if (f && ev.source === f.contentWindow && ev.data && ["text", "state", "hello", "picture"].includes(ev.data.lab)) { if (window.opener) { window.opener.postMessage({...ev.data, talk: ev.data.lab}, "*"); } return; } if (f && ev.source === f.contentWindow && ev.data && ev.data.lab === "key") { dispatchEvent(new KeyboardEvent("keydown", {key: String(ev.data.key)})); return; } if (f && ev.source === f.contentWindow && ev.data && ev.data.lab === "ready") { f.appear(); tellLive(); return; } if (f && ev.source === f.contentWindow && ev.data && ev.data.lab === "step") { go(HEAD[8] + ev.data.n); return; } if (f && ev.source === f.contentWindow && ev.data && ev.data.lab) { focus(); go(step + (ev.data.lab === "back" ? -1 : 1)); } });
 /* a page that has no model asks for the other lab; when both failed the drawn slide stays */
 function nextLab(f) { const name = Object.keys(frames)[0], tried = f.tried || (f.tried = [lab]), next = LABS.find(at => !tried.includes(at)); if (next) { tried.push(next); lab = next; f.src = `${lab}/${name === "lab" ? "" : name}?theme=${C === THEMES.light ? "light&light" : "dark"}`; } else { f.remove(); delete frames[name]; focus(); } }
