@@ -273,14 +273,10 @@ function box(x, y, w, h, r, c, a = 1, stroke) { alpha(a); g.beginPath(); g.round
 const SCENES = {};
 
 SCENES.title = (v, e, T) => {
-  const ox = 690, oy = 960, l = 430, th = -.62 - .07 * Math.sin(T / 2600);
-  const x = ox + l * Math.cos(th), y = oy + l * Math.sin(th);
-  line(ox - 120, oy, ox + 660, oy, "faint", 5);
-  line(x, y, x, oy, "soft", 4, {dash: [12, 12], a: e});
-  line(ox, oy, mix(ox, x, e), oy, "gold", 14);
-  arrow(ox, oy, mix(ox, x, e), mix(oy, y, e), "en", 10);
-  text("Abstrakcijų geometrija", W / 2, 330, 150, {al: "center", b: 1});
-  text("Danielius Kundrotas", W / 2, 470, 76, {al: "center"});
+  room(1, T, 1400, 690, 142);
+  text("Abstrakcijų", 100, 270, 142, {b: 1}); text("geometrija:", 100, 415, 142, {b: 1});
+  text("ką neuroninis tinklas", 100, 545, 64); text("„žino“, ką „sako“", 100, 625, 64); text("ir kuo remiasi", 100, 705, 64);
+  text("Danielius Kundrotas", 100, 900, 64, {b: 1, c: "soft"});
 };
 
 /* the user's own pixel robots and one room, cut from their films */
@@ -310,7 +306,7 @@ SCENES.me = v => {
 /* ---------- one solid, three shadows: a cylinder cut to a wedge. x, z across; y up ---------- */
 const SOLID_N = 72, SOLID_AT = Array.from({length: SOLID_N + 1}, (_, i) => i * 2 * Math.PI / SOLID_N);
 const SOLID_LOW = SOLID_AT.map(t => [Math.cos(t), 0, Math.sin(t)]), SOLID_TOP = SOLID_AT.map(t => [Math.cos(t), 2 * (1 - Math.abs(Math.cos(t))), Math.sin(t)]);
-const SOLID_ALL = SOLID_LOW.concat(SOLID_TOP), S_WALL = -2.9, S_FLOOR = -.55, S_FAR = 1.5, S_HIGH = 2.6;
+const SOLID_ALL = SOLID_LOW.concat(SOLID_TOP), S_WALL = -2.9, S_FLOOR = -1.45, S_FAR = 1.5, S_HIGH = 2.45;
 function hull(points) {
   const p = points.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), turn = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lower = [], upper = [];
   for (const q of p) { while (lower.length > 1 && turn(lower[lower.length - 2], lower[lower.length - 1], q) <= 1e-9) { lower.pop(); } lower.push(q); }
@@ -318,8 +314,8 @@ function hull(points) {
   return lower.slice(0, -1).concat(upper.slice(0, -1));
 }
 const SHADOWS = [[hull(SOLID_ALL.map(q => [q[0], q[2]])).map(q => [q[0], S_FLOOR, q[1]]), "es"], [hull(SOLID_ALL.map(q => [q[2], q[1]])).map(q => [S_WALL, q[1], q[0]]), "gold"], [hull(SOLID_ALL.map(q => [q[0], q[1]])).map(q => [q[0], q[1], S_WALL]), "en"]];
-SCENES.shape = (v, e, T) => {
-  const yaw = (45 + 17 * Math.sin(T / 4200)) * Math.PI / 180, pitch = 24 * Math.PI / 180, ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), k = 150, cx = 1330, cy = 790;
+function room(e, T, cx, cy, k) {
+  const yaw = (45 + 17 * Math.sin(T / 4200)) * Math.PI / 180, pitch = 24 * Math.PI / 180, ca = Math.cos(yaw), sa = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const at = q => { const back = q[0] * sa + q[2] * ca; return [cx + k * (q[0] * ca - q[2] * sa), cy - k * (q[1] * cp - back * sp)]; };
   const fill = (points, colour, a) => { alpha(a); g.fillStyle = colour; g.strokeStyle = colour; g.lineWidth = 1.5; g.lineJoin = "round"; g.beginPath(); for (const q of points) { g.lineTo(...at(q)); } g.closePath(); g.fill(); g.stroke(); };
   const seen = n => n[1] * sp + (n[0] * sa + n[2] * ca) * cp > 0, lit = n => .3 + .7 * Math.max(0, n[0] * .45 + n[1] * .8 + n[2] * .4);
@@ -330,8 +326,11 @@ SCENES.shape = (v, e, T) => {
   for (let i = 0; i < SOLID_N; i++) { const t = (SOLID_AT[i] + SOLID_AT[i + 1]) / 2; faces.push([[SOLID_LOW[i], SOLID_LOW[i + 1], SOLID_TOP[i + 1], SOLID_TOP[i]], [Math.cos(t), 0, Math.sin(t)]]); }
   faces.push([SOLID_TOP.filter(q => q[0] >= -1e-9), [.894, .447, 0]], [SOLID_TOP.filter(q => q[0] <= 1e-9), [-.894, .447, 0]]);
   for (const [points, n] of faces) { if (seen(n)) { fill(points, C.bg, 1); fill(points, C.ink, lit(n)); } }
-  text("Vienas kūnas. Trys šešėliai.", 110, 150, 96, {b: 1});
-  text("Kiekvienas šešėlis ką nors pamiršta.", 110, 250, 64, {a: v.forget});
+}
+SCENES.shape = (v, e, T) => {
+  room(1, T, 1400, 690, 142);
+  text("Vienas kūnas.", 100, 270, 104, {b: 1}); text("Trys šešėliai.", 100, 390, 104, {b: 1});
+  text("Kiekvienas šešėlis", 100, 580, 64, {a: v.forget}); text("ką nors pamiršta.", 100, 660, 64, {a: v.forget});
 };
 
 /* ---------- one word, three questions ---------- */
