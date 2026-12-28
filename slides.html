@@ -1156,6 +1156,25 @@ SCENES.count = v => {
   text("Sakinys sugalvotas. Sukame lentelės eilutes: kiekvieno iš 120 žodžių ryšį su 20 000 dažniausių. Vienas bandymas.", 90, 1040, 32, {c: "soft"});
 };
 
+/* the two papers the ideas come from */
+const SHAPE = [[-150, -60], [-40, -150], [120, -110], [160, 60], [20, 20], [-90, 130]], SHAPE_LINES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [1, 4]];
+SCENES.two = (v, e, T) => {
+  const t = still ? 9 : (T - enter0) / 1000, turn = clamp((t - 1) / 1.6), soft = turn * turn * (3 - 2 * turn), right = clamp((t - 3.2) / .6), pick = clamp((t - 4.4) / .8);
+  text("Iš kur idėjos", 110, 150, 100, {b: 1});
+  const shape = (cx, cy, angle, c, a) => {
+    const p = SHAPE.map(([x, y]) => [cx + .7 * (x * Math.cos(angle) - y * Math.sin(angle)), cy + .7 * (x * Math.sin(angle) + y * Math.cos(angle))]);
+    SHAPE_LINES.forEach(([i, j]) => line(...p[i], ...p[j], c, 5, {a: a * .7})); p.forEach(q => dot(...q, 12, c, a));
+  };
+  box(90, 215, 840, 720, 26, "panel"); box(990, 215, 840, 720, 26, "panel", right);
+  shape(340, 385, 0, "en", 1); shape(680, 385, 1.9 * (1 - soft), "gold", 1);
+  text("The Platonic", 510, 605, 70, {al: "center", b: 1}); text("Representation Hypothesis", 510, 680, 56, {al: "center", b: 1});
+  text("Huh, Cheung, Wang, Isola, 2024", 510, 755, 44, {al: "center", c: "soft"}); text("arXiv 2405.07987", 510, 810, 44, {al: "center", c: "soft"});
+  text("Skirtingi tinklai, tas pats vaizdas?", 510, 890, 48, {al: "center", c: "gold"});
+  for (let r = 0; r < 3; r++) { for (let c = 0; c < 5; c++) { const on = r === 1 && c === 2; dot(1230 + c * 90, 300 + r * 88, on ? 28 + 9 * pick : 28, on ? "plant" : "soft", right * (on ? 1 : mix(.6, .25, pick))); } }
+  text("Neural Networks", 1410, 605, 70, {al: "center", b: 1, a: right}); text("Are Already Clean", 1410, 680, 56, {al: "center", b: 1, a: right});
+  text("Cammarata, 2026, esė", 1410, 755, 44, {al: "center", c: "soft", a: right}); text("already-clean.goodfire.com", 1410, 810, 44, {al: "center", c: "soft", a: right});
+  text("Vienas neuronas, viena sąvoka?", 1410, 890, 48, {al: "center", c: "plant", a: right});
+};
 SCENES.backup = () => {
   text("Atsarginės skaidrės", W / 2, 520, 120, {al: "center", b: 1, c: "soft"});
   text("mažas tinklas · 14 modelių · lietuvių kalba · dvynės · neuronai · poros · paveikslėliai · 21 · žodžių skaičiavimas", W / 2, 620, 34, {al: "center", c: "soft"});
@@ -1178,6 +1197,7 @@ const PLAN = [
   ["stream", {...s0, ...all}, 3200, s0], ["stream", {...s0, ...all, proj: 1, plant: 1}, 1800],
   ["map", m1, 1500, m0], ["map", {...m1, chords0: 1, count: 1, ask: 1}, 1200], ["map", {...m1, shared: 1, cos: 1, names: 0}, 1200],
   ["map", {...m1, ...ABOVE, shared: 1, quot: 1}, 4000], ["map", {...m1, ...ABOVE, slide: 1, chords1: 1, count: 1}, 3500], ["lab", {plant: 3}],
+  ["two", {}],
   ["back", {}],
   ["end", {qr: 1}],
   ["backup", {}], ["lab", {plant: 2}],
@@ -1210,7 +1230,7 @@ const PLAN = [
 ];
 const SPARE = PLAN.findIndex(p => p[0] === "backup");
 /* where each of the twelve slides starts; its steps keep its number */
-const HEAD = [0, 1, 2, 3, 5, 6, 8, 9, 11, 16, 21, 24, 25];
+const HEAD = [0, 1, 2, 3, 5, 6, 8, 9, 11, 16, 21, 24, 25, 26];
 let left = 0;
 /* words beside the scene: the old ones leave first, the new ones come after; the quotient only when the camera has arrived */
 const SAID = new Set(["count", "ask", "cos", "quot", "names", "there"]);
