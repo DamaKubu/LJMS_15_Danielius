@@ -2,6 +2,8 @@
 
 Danielius Kundrotas, LJMS'15, 2026 m. gruodžio 28 d.
 
+DOI: [10.5281/zenodo.25716675](https://doi.org/10.5281/zenodo.25716675)
+
 **Pagrindiniai rezultatai, kuriuos galite pakartoti patys:**
 
 [![Atidaryti Colab / Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/DamaKubu/LJMS_15_Danielius/blob/main/findings.ipynb)
