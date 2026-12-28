@@ -423,8 +423,15 @@ SCENES.yes = (v, e, T) => {
   code("❯ 1. Yes", x + 50, y + 235, 44, "#8fb4ff", asked, true); code("  2. No", x + 50, y + 295, 44, "#a08d97", asked);
   for (let i = 0; i < yes; i++) { code("> Yes", x + 50 + (i % 3) * 290, y + 420 + Math.floor(i / 3) * 75, 50, "#74d3ae", 1, true); }
   code("⏵⏵ bypass permissions on", x + 50, y + 700, 50, "#ff6d9e", clamp((t - 3.1) / .4), true);
-  text("Įmonėse –", 1150, 400, 76, {a: clamp((t - 3.8) / .5)}); text("aukso karštligė.", 1150, 490, 84, {b: 1, c: "gold", a: clamp((t - 3.8) / .5)});
-  text("Sauga?", 1150, 700, 76, {a: clamp((t - 4.8) / .5)}); text("Reikia tirti.", 1150, 790, 84, {b: 1, c: "en", a: clamp((t - 4.8) / .5)});
+  const rush = clamp((t - 3.8) / .5), sand = clamp((t - 4.6) / .5), out = clamp((t - 5.4) / 1.4), hop = Math.sin(Math.PI * out) * 90;
+  text("Įmonėse –", 1130, 250, 60, {a: rush}); text("aukso karštligė", 1130, 325, 76, {b: 1, c: "gold", a: rush});
+  if (sand > 0) {
+    alpha(sand); film("pink", 1235, 510, 150); film("purple", mix(1410, 1715, out), 510 - hop + 65 * out, 150);
+    alpha(sand); g.fillStyle = "#e8c67a"; g.beginPath(); g.ellipse(1320, 660, 200, 34, 0, 0, 7); g.fill();
+    g.fillStyle = "#b9793f"; g.beginPath(); g.roundRect(1105, 660, 430, 70, 8); g.fill();
+    text("smėlio dėžė", 1320, 710, 40, {al: "center", b: 1, a: sand});
+  }
+  const last = clamp((t - 7) / .5); text("Pasitikim?", 1130, 860, 90, {b: 1, a: last}); text("Reikia tirti.", 1130, 955, 76, {b: 1, c: "en", a: last});
 };
 SCENES.ljms = (v, e) => {
   text("LJMS", 110, 230, 170, {b: 1});
